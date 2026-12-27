@@ -2961,8 +2961,8 @@ function status(){const rows=[
  ['Monitor advisor & bandwidth','Дэлгэц зөвлөх, зурвас',1,L('Bandwidth uses standard link rates; fps side inherits the FPS model confidence.','Зурвас стандарт утгаар; FPS хэсэг загварын итгэлцүүртэй.')],
  ['Saved builds, setups, cart','Хадгалсан угсралт, сетап, сагс',1,L('Stored in this browser only. Accounts and sync need a backend.','Зөвхөн энэ хөтөчид хадгалагдана. Бүртгэл, синк серверт хэрэгтэй.')],
  ['Mongolian / English','Монгол / Англи',1,''],
- ['Prices in ₮','₮ үнэ',0,L('The owner enters each ₮ price in the staff panel. Until a price is entered, the product shows “awaiting confirmation” and cannot be ordered.','Эзэмшигч ₮ үнийг ажилтны самбарт оруулна. Үнэ оруулаагүй бараа “баталгаажуулалт хүлээж буй” гэж харагдах ба захиалах боломжгүй.')],
- ['Stock / inventory','Нөөц / агуулах',0,L('Entered by the owner in the staff panel; no automatic warehouse feed.','Эзэмшигч ажилтны самбарт оруулна; агуулахын автомат холболт байхгүй.')],
+ ['Prices in ₮','₮ үнэ',0,L('Not connected on this site yet. Until a price is entered, the product shows “awaiting confirmation” and cannot be ordered.','Энэ сайтад хараахан холбогдоогүй. Үнэ оруулаагүй бараа “баталгаажуулалт хүлээж буй” гэж харагдах ба захиалах боломжгүй.')],
+ ['Stock / inventory','Нөөц / агуулах',0,L('Not connected on this site yet; no automatic warehouse feed.','Энэ сайтад хараахан холбогдоогүй; агуулахын автомат холболт байхгүй.')],
  ['QPay','QPay',0,L('Needs merchant credentials and a server to create invoices and verify callbacks.','Мерчант эрх, нэхэмжлэх үүсгэж баталгаажуулах сервер хэрэгтэй.')],
  ['Bank transfer','Банкны шилжүүлэг',0,L('Needs account details and a reconciliation process.','Дансны мэдээлэл, тулгалтын процесс хэрэгтэй.')],
  ['Orders & tracking','Захиалга, хяналт',0,L('Needs an order database and courier integration.','Захиалгын сан, шуудангийн холболт хэрэгтэй.')],
@@ -3068,7 +3068,7 @@ const app=$('#app');let curRoute='';
 function render(keepScroll){const h=(location.hash.slice(1)||'home');let html;
  if(h.startsWith('p-'))html=product(h.slice(2));
  else if(h.startsWith('shop')){const c=h.slice(5);if(h!=='shop'&&!CATS.some(x=>x.id===c)){html=shop()}else{if(curRoute!==h){S.shop.cat=c;S.shop.x={};S.shop.brands=[];S.shop.q=''}html=shop()+css1}}
- else html=({home,picks,fps,builder,monitor,finder,compare,setups,cart,status,staff,downloads,track:cart,delivery:home}[h]||home)();
+ else html=({home,picks,fps,builder,monitor,finder,compare,setups,cart,status,downloads,track:cart,delivery:home}[h]||home)();
  document.body.classList.toggle('onp',h.startsWith('p-'));$$('.bnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(h.startsWith('p-')||h.startsWith('shop')?'shop':h)));
  app.innerHTML=html;chrome();
  $$('.nav>a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h.split('-')[0]||a.getAttribute('href')==='#'+h));const tb=$('#ddb');if(tb)tb.classList.toggle('on',['fps','builder','monitor','finder','compare'].includes(h));
