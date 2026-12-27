@@ -681,6 +681,16 @@ html.dark .hx .hxc span{color:#5c5f66}
  .band>.rail{display:none}
 }
 </style>
+
+<style>
+/* StrokeText (React Bits) */
+.stroke-text{display:block;width:100%;line-height:0}
+.stroke-text--hover{cursor:pointer}
+.stroke-text__svg{display:block;width:100%;max-width:var(--stroke-text-width,600px);height:auto;margin:0 auto;overflow:visible}
+.stroke-text__stroke,.stroke-text__fill{user-select:none}
+.hxt h1 .stroke-text__svg{margin:0}
+.hxt h1 .hst{font-family:Geologica,"Golos Text",system-ui,sans-serif}
+</style>
 <script>
 /*!
  * GSAP 3.12.5
@@ -2351,6 +2361,64 @@ return function initClickSpark(options){
   return ()=>{cancelAnimationFrame(raf);root.removeEventListener('pointerdown',onPointerDown);root.removeEventListener('click',onClick);for(const burst of [...bursts])remove(burst);layer.remove()};
 };
 })();
+/* ---------- StrokeText (vanilla port of React Bits StrokeText JS-CSS, GSAP) ----------
+   Ported: solid stroke draw, wipe/fade/none fill, mount/hover/loop triggers, hoverRedraw, reduced motion.
+   Added: several lines (array of strings) inside one SVG so every line is drawn at the same size. */
+const mountStrokeText=(()=>{
+ const NS='http://www.w3.org/2000/svg';let uidN=0;
+ const wipeFrames=(b,from)=>{const end={x:b.x,y:b.y,width:b.width,height:b.height};
+  if(from==='right')return{start:{...end,x:b.x+b.width,width:0},end};
+  if(from==='top')return{start:{...end,height:0},end};
+  if(from==='bottom')return{start:{...end,y:b.y+b.height,height:0},end};
+  return{start:{...end,width:0},end}};
+ const mk=(tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+ return function mountStrokeText(root,o){
+  o=Object.assign({lines:['Draw Attention'],strokeColor:'#A78BFA',fillColor:'currentColor',strokeWidth:1.4,drawDuration:1.6,fillDelay:.2,stagger:.05,ease:'power2.out',trigger:'mount',fillMode:'wipe',wipeFrom:'left',fontSize:128,fontWeight:800,fontFamily:'inherit',letterSpacing:-4,lineHeight:1.04,reverse:false,hoverRedraw:false,animate:true},o);
+  const gs=window.gsap;const id='stroke-text-wipe-'+(++uidN);
+  const lines=o.lines.map(String);
+  root.classList.add('stroke-text');if(o.trigger==='hover')root.classList.add('stroke-text--hover');
+  root.setAttribute('role','img');root.setAttribute('aria-label',lines.join(' '));
+  const svg=mk('svg',{class:'stroke-text__svg','aria-hidden':'true',preserveAspectRatio:'xMidYMid meet',viewBox:`0 ${-o.fontSize} 600 ${o.fontSize*1.3}`});svg.style.visibility='hidden';
+  const defs=mk('defs');const clip=mk('clipPath',{id,clipPathUnits:'userSpaceOnUse'});const wipe=mk('rect');clip.append(wipe);defs.append(clip);svg.append(defs);
+  const font=`font-family:${o.fontFamily};font-size:${o.fontSize}px;font-weight:${o.fontWeight};letter-spacing:${o.letterSpacing}px`;
+  const layer=(cls,attrs,charAttr)=>{const t=mk('text',Object.assign({class:cls,x:0,y:0,style:font},attrs));
+   lines.forEach((ln,li)=>Array.from(ln).forEach((ch,ci)=>{const s=mk('tspan');s.setAttribute(charAttr,'');if(ci===0&&li>0){s.setAttribute('x','0');s.setAttribute('dy',(o.lineHeight*o.fontSize)+'px')}s.textContent=ch;t.append(s)}));return t};
+  const outline=layer('stroke-text__stroke',{fill:'none',stroke:o.strokeColor,'stroke-width':o.strokeWidth,'stroke-linejoin':'round','stroke-linecap':'round'},'data-stroke-char');
+  const fillT=layer('stroke-text__fill',{fill:o.fillColor,stroke:'none'},'data-fill-char');if(o.fillMode==='wipe')fillT.setAttribute('clip-path',`url(#${id})`);
+  svg.append(outline,fillT);root.replaceChildren(svg);
+  const strokes=[...outline.querySelectorAll('[data-stroke-char]')],fills=[...fillT.querySelectorAll('[data-fill-char]')];
+  const dash=Math.max(o.fontSize*7,200);const fillOn=o.fillMode!=='none',useWipe=fillOn&&o.fillMode==='wipe';
+  const fillDur=Math.max(.4,o.drawDuration*.5);const stg=o.reverse?{each:o.stagger,from:'end'}:o.stagger;
+  let box=null,tl=null,redraw=null,dead=false;const targets=()=>[...strokes,...fills,wipe];
+  const measure=()=>{let b;try{b=outline.getBBox()}catch(e){return false}if(!b||!b.width)return false;const pad=Math.max(+o.strokeWidth||1,o.fontSize*.1);
+   const n={x:b.x-pad,y:b.y-pad,width:b.width+pad*2,height:b.height+pad*2};
+   if(box&&Math.abs(box.x-n.x)<.5&&Math.abs(box.y-n.y)<.5&&Math.abs(box.width-n.width)<.5&&Math.abs(box.height-n.height)<.5)return false;
+   box=n;svg.setAttribute('viewBox',`${n.x} ${n.y} ${n.width} ${n.height}`);root.style.setProperty('--stroke-text-width',n.width+'px');svg.style.visibility='';return true};
+  const setA=(el,a)=>{for(const k in a)el.setAttribute(k,a[k])};
+  const setEnd=()=>{if(gs)gs.killTweensOf(targets());strokes.forEach(s=>{s.style.strokeDasharray=dash;s.style.strokeDashoffset=0;s.style.strokeOpacity=1});fills.forEach(f=>f.style.opacity=fillOn?1:0);setA(wipe,fillOn?wipeFrames(box,o.wipeFrom).end:wipeFrames(box,o.wipeFrom).start)};
+  const build=()=>{const fr=wipeFrames(box,o.wipeFrom);gs.killTweensOf(targets());
+   gs.set(strokes,{strokeDasharray:dash,strokeDashoffset:dash,strokeOpacity:1});gs.set(fills,{opacity:useWipe?1:0});gs.set(wipe,{attr:fr.start});
+   const loop=o.trigger==='loop';const t=gs.timeline({paused:true,repeat:loop?-1:0,repeatDelay:loop?.9:0,yoyo:loop,defaults:{overwrite:'auto'}});
+   t.to(strokes,{strokeDashoffset:0,duration:o.drawDuration,ease:o.ease,stagger:stg},0);
+   if(useWipe)t.to(wipe,{attr:fr.end,duration:fillDur,ease:'power2.inOut'},o.drawDuration+o.fillDelay);
+   else if(fillOn)t.to(fills,{opacity:1,duration:fillDur,ease:'power2.out',stagger:stg},o.drawDuration+o.fillDelay);
+   return t};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=()=>{if(dead||!measure())return;
+   if(!gs||reduce||!o.animate||o.trigger==='hover'){setEnd();return}
+   tl&&tl.kill();tl=build();tl.play(0)};
+  const onEnter=()=>{if(!gs||reduce||!box)return;
+   if(o.trigger==='hover'){tl&&tl.kill();tl=build();tl.play(0);return}
+   if(!o.hoverRedraw||o.trigger==='loop'||(tl&&tl.progress()<1)||(redraw&&redraw.isActive()))return;
+   redraw&&redraw.kill();redraw=gs.timeline().to(strokes,{strokeOpacity:0,duration:.2,ease:'power1.out'}).set(strokes,{strokeDashoffset:dash,strokeOpacity:1}).to(strokes,{strokeDashoffset:0,duration:o.drawDuration*.8,ease:o.ease,stagger:stg})};
+  root.addEventListener('pointerenter',onEnter);
+  start();
+  /* web font arrives late: re-measure, keep the finished state if the draw already ran */
+  const refit=()=>{if(dead||!box)return start();const done=!tl||tl.progress()===1;if(measure()){if(done)setEnd();else{tl.kill();tl=build();tl.play(0)}}};
+  document.fonts&&document.fonts.ready&&document.fonts.ready.then(refit).catch(()=>{});
+  return()=>{dead=true;root.removeEventListener('pointerenter',onEnter);tl&&tl.kill();redraw&&redraw.kill();gs&&gs.killTweensOf(targets())};
+ };
+})();
 document.body.insertAdjacentHTML('afterbegin',SPRITE);
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -2554,7 +2622,7 @@ function home(){
  const hero=[byId['superlight-2'],byId['pro-x-2'],byId['rx-9070-xt']];
  const tiles=[['fps','uFps','superlight-2'],['stream','uStream','pro-x-2'],['ai','uAi','fury-beast-ddr5-6000-64'],['create','uCreate','r9-9950x'],['work','uWork','mx-master-3s'],['game','uGame','rx-9070-xt']];
  return `<section class="hx"><div class="lightfall-container lfbg" id="lfbg" aria-hidden="true"></div><div class="wrap hxg">
- <div class="hxt"><h1>${L('Find what you need.<br>Check it before you buy.','Хэрэгтэйгээ ол.<br>Авахаасаа өмнө шалга.')}</h1>
+ <div class="hxt"><h1><span class="hst" id="hst" data-lines="${esc(L('Find what you need.|Check it before you buy.','Хэрэгтэйгээ ол.|Авахаасаа өмнө шалга.'))}">${L('Find what you need.<br>Check it before you buy.','Хэрэгтэйгээ ол.<br>Авахаасаа өмнө шалга.')}</span></h1>
  <p class="lead">${t('heroP')}</p>
  <div class="cta"><a class="btn pri big" href="#finder">${t('heroA')}</a><a class="arrow" href="#builder">${t('heroB')} <span>→</span></a></div>
  <dl class="hxn"><div><dt>${t('fProducts')}</dt><dd class="num">${P.length}</dd></div><div><dt>${t('fBrands')}</dt><dd class="num">${brands}</dd></div><div><dt>${t('fTools')}</dt><dd class="num">6</dd></div></dl></div>
@@ -3073,7 +3141,7 @@ function render(keepScroll){const h=(location.hash.slice(1)||'home');let html;
  app.innerHTML=html;chrome();
  $$('.nav>a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h.split('-')[0]||a.getAttribute('href')==='#'+h));const tb=$('#ddb');if(tb)tb.classList.toggle('on',['fps','builder','monitor','finder','compare'].includes(h));
  const toTop=!keepScroll&&curRoute!==h;if(toTop)window.scrollTo(0,0);
- curRoute=h;initAC(!keepScroll);initXV(!keepScroll);initLF();renderCatbar(h);
+ curRoute=h;initAC(!keepScroll);initXV(!keepScroll);initLF();initST(!keepScroll);renderCatbar(h);
  /* old scroll animations restore the old scroll position when they are removed, so go to the top again afterwards */
  if(toTop){window.scrollTo(0,0);requestAnimationFrame(()=>{window.scrollTo(0,0);window.ScrollTrigger&&ScrollTrigger.update();if(h==='delivery'||h==='track')setTimeout(()=>$('#'+h)?.scrollIntoView(),60)})}
 }
@@ -3126,6 +3194,11 @@ function xvSection(){return `<section class="xv" id="xv"><div class="xvpin"><div
  <div class="xvfig" id="xvfig">${XVF.map((f,i)=>`<figure class="xf${f.fit==='contain'?' xfc':''}" data-i="${i}"><img src="${f.src}" alt="${esc(L(f.en,f.mn))}" loading="${i?'lazy':'eager'}"></figure>`).join('')}<p class="cred">${L('Images: Logitech G (official)','Зураг: Logitech G (албан ёсны)')}</p></div>
  </div></div></section>`}
 function xvSet(p){xvP=p;const n=XVF.length,pos=p*(n-1);$$('#xvfig .xf').forEach(f=>{const i=+f.dataset.i,o=Math.max(0,Math.min(1,1-Math.abs(pos-i)));f.style.opacity=o;f.style.transform=`scale(${1.06-.06*o})`;f.style.zIndex=o>.5?2:1});$$('.xvlist li').forEach((li,i)=>li.classList.toggle('on',Math.round(pos)===i));const r=$('#xvr');if(r&&document.activeElement!==r)r.value=Math.round(p*100)}
+/* Hero heading drawn with StrokeText (React Bits config) */
+let ST=null;
+function initST(animate){if(ST&&!ST.el.isConnected){ST.destroy();ST=null}const el=$('#hst');if(!el||(ST&&ST.el===el))return;
+ let d=null;try{d=mountStrokeText(el,{lines:el.dataset.lines.split('|'),strokeColor:'#A78BFA',strokeWidth:1.4,drawDuration:1.6,fillDelay:0.2,stagger:0.05,ease:'power2.out',trigger:'mount',fillMode:'wipe',wipeFrom:'left',fontSize:128,fontWeight:800,letterSpacing:-4,hoverRedraw:true,animate})}catch(e){d=null}
+ if(d)ST={el,destroy:d}}
 /* Phone category bar in the header */
 function renderCatbar(h){const el=$('#catbar');if(!el)return;const cur=(h||'').startsWith('shop-')?h.slice(5):(h==='shop'?'all':'');
  el.innerHTML=`<a href="#shop"${cur==='all'?' class="on" aria-current="page"':''}>${esc(L('All','Бүгд'))}</a>`+CATS.map(c=>`<a href="#shop-${c.id}"${cur===c.id?' class="on" aria-current="page"':''}>${esc(L(c.en,c.mn))}<span class="num">${prods(c.id).length}</span></a>`).join('');
