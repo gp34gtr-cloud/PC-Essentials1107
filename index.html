@@ -639,20 +639,23 @@ html.dark .cth{background:#ecece8}
 /* Lightfall hero background */
 .lightfall-container{position:relative;width:100%;height:100%;overflow:hidden}
 .lightfall-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-.hx{position:relative;overflow:hidden;background:#0b0c10;color:#fff;border-bottom:0}
+.hx{position:relative;overflow:hidden}
+html.dark .hx{background:#0b0c10;color:#fff;border-bottom:0}
 .hx .lfbg{position:absolute!important;inset:0;z-index:0;pointer-events:none}
 .hx .hxg{position:relative;z-index:1;padding-block:clamp(56px,8.5vw,128px)}
-.hx .hxt h1{color:#fff}
-.hx .hxt .lead{color:rgba(255,255,255,.74)}
-.hx .hxn{border-top-color:rgba(255,255,255,.2)}
-.hx .hxn dt{color:rgba(255,255,255,.62)}
-.hx .hxn dd{color:#fff}
-.hx .btn.pri{background:#fff;color:#111214;border-color:#fff}
-.hx .btn.pri:hover{background:#e9e9e6;border-color:#e9e9e6}
-.hx .arrow{color:#fff}
-.hx :focus-visible{outline-color:#fff}
-.hx .hxc,.hx .hxc b{color:#111214}
-.hx .hxc span{color:#5c5f66}
+html:not(.dark) .hx .hxt{position:relative;isolation:isolate}
+html:not(.dark) .hx .hxt::before{content:'';position:absolute;inset:-48px -72px -40px -72px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 46% 52%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.82) 45%,rgba(255,255,255,0) 100%)}
+html.dark .hx .hxt h1{color:#fff}
+html.dark .hx .hxt .lead{color:rgba(255,255,255,.74)}
+html.dark .hx .hxn{border-top-color:rgba(255,255,255,.2)}
+html.dark .hx .hxn dt{color:rgba(255,255,255,.62)}
+html.dark .hx .hxn dd{color:#fff}
+html.dark .hx .btn.pri{background:#fff;color:#111214;border-color:#fff}
+html.dark .hx .btn.pri:hover{background:#e9e9e6;border-color:#e9e9e6}
+html.dark .hx .arrow{color:#fff}
+html.dark .hx :focus-visible{outline-color:#fff}
+html.dark .hx .hxc,html.dark .hx .hxc b{color:#111214}
+html.dark .hx .hxc span{color:#5c5f66}
 </style>
 
 <style>
@@ -1548,7 +1551,7 @@ void main() {
     chroma = pow(chroma, vec3(1.35));
     chroma /= max(max(chroma.r, max(chroma.g, chroma.b)), 1e-4);
     float saturation = 1.0 - min(chroma.r, min(chroma.g, chroma.b));
-    chroma = mix(vec3(0.3), chroma, smoothstep(0.08, 0.35, saturation));
+    chroma = mix(vec3(0.07), chroma, smoothstep(0.08, 0.35, saturation));
     outColor = vec4(chroma * coverage, coverage);
   } else {
     vec3 color = clamp(mapped + grain, 0.0, 1.0) * mask;
@@ -3075,8 +3078,8 @@ function xvSection(){return `<section class="xv" id="xv"><div class="xvpin"><div
 function xvSet(p){xvP=p;const n=XVF.length,pos=p*(n-1);$$('#xvfig .xf').forEach(f=>{const i=+f.dataset.i,o=Math.max(0,Math.min(1,1-Math.abs(pos-i)));f.style.opacity=o;f.style.transform=`scale(${1.06-.06*o})`;f.style.zIndex=o>.5?2:1});$$('.xvlist li').forEach((li,i)=>li.classList.toggle('on',Math.round(pos)===i));const r=$('#xvr');if(r&&document.activeElement!==r)r.value=Math.round(p*100)}
 /* Lightfall hero background: exact settings from the React Bits config */
 let LF=null;
-function initLF(){if(LF&&!LF.el.isConnected){LF.destroy();LF=null}const el=$('#lfbg');if(!el||(LF&&LF.el===el))return;
- let d=null;try{d=mountLightfall(el,{colors:['#ffffff'],backgroundColor:'#94a3b8',speed:0.3,streakCount:2,streakWidth:0.8,twinkle:0.3,backgroundGlow:0.1,headGlow:0.6,bloom:0.35,mouseInteraction:true,holdToWarp:true,intro:true})}catch(e){d=null}
+function initLF(force){if(LF&&(force||!LF.el.isConnected)){LF.destroy();LF=null;const c=$('#lfbg canvas');if(c)c.remove()}const el=$('#lfbg');if(!el||(LF&&LF.el===el))return;const dark=document.documentElement.classList.contains('dark');
+ let d=null;try{d=mountLightfall(el,{lightMode:!dark,opacity:dark?1:0.5,colors:['#ffffff'],backgroundColor:'#94a3b8',speed:0.3,streakCount:2,streakWidth:0.8,twinkle:0.3,backgroundGlow:0.1,headGlow:0.6,bloom:0.35,mouseInteraction:true,holdToWarp:true,intro:true})}catch(e){d=null}
  if(d)LF={el,destroy:d}}
 function initXV(animate){if(xvTrig){xvTrig.kill();xvTrig=null}if(!$('#xv'))return;const gs=window.gsap,ST=window.ScrollTrigger;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  xvSet(animate?0:xvP);if(!gs||!ST||reduce)return;xvTrig=ST.create({trigger:'#xv',start:'top top',end:'+=1600',pin:'.xvpin',scrub:.4,onUpdate:s=>xvSet(s.progress)})}
@@ -3185,7 +3188,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.srch'))sg.hidden=tr
  const open=()=>{if(innerWidth<=1080)return;clearTimeout(mt);fill();mg.hidden=false};const close=()=>{mt=setTimeout(()=>mg.hidden=true,140)};
  shopA.addEventListener('mouseenter',open);shopA.addEventListener('focus',open);shopA.addEventListener('mouseleave',close);mg.addEventListener('mouseenter',()=>clearTimeout(mt));mg.addEventListener('mouseleave',close);mg.addEventListener('click',()=>mg.hidden=true);document.addEventListener('keydown',e=>{if(e.key==='Escape')mg.hidden=true})}
 const applyTheme=()=>{const d=store.get('theme','light')==='dark';document.documentElement.classList.toggle('dark',d);const b=$('#thm');if(b){b.classList.toggle('on',d);b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?L('Light mode','Цайвар горим'):L('Dark mode','Харанхуй горим'))}};applyTheme();
-$('#thm').addEventListener('click',()=>{store.set('theme',store.get('theme','light')==='dark'?'light':'dark');applyTheme()});
+$('#thm').addEventListener('click',()=>{store.set('theme',store.get('theme','light')==='dark'?'light':'dark');applyTheme();initLF(true)});
 $('#lmn').addEventListener('click',()=>{S.lang='mn';save();rerender()});$('#len').addEventListener('click',()=>{S.lang='en';save();rerender()});
 {const db=$('#ddb'),dp=$('#ddp');let ht,hov=0;const setDD=o=>{dp.hidden=!o;db.setAttribute('aria-expanded',o)};
  db.addEventListener('click',e=>{e.stopPropagation();if(Date.now()-hov<600){setDD(true);return}setDD(dp.hidden)});
