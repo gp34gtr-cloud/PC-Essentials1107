@@ -683,13 +683,124 @@ html.dark .hx .hxc span{color:#5c5f66}
 </style>
 
 <style>
-/* StrokeText (React Bits) */
-.stroke-text{display:block;width:100%;line-height:0}
-.stroke-text--hover{cursor:pointer}
-.stroke-text__svg{display:block;width:100%;max-width:var(--stroke-text-width,600px);height:auto;margin:0 auto;overflow:visible}
-.stroke-text__stroke,.stroke-text__fill{user-select:none}
-.hxt h1 .stroke-text__svg{margin:0}
-.hxt h1 .hst{font-family:Geologica,"Golos Text",system-ui,sans-serif}
+/* FoldText (React Bits) */
+.fold-text {
+  display: inline-block;
+  color: var(--fold-text-color, currentColor);
+  font-size: var(--fold-text-font-size, inherit);
+  font-weight: var(--fold-text-font-weight, inherit);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.fold-text-sr-only {
+  position: absolute;
+  user-select: none;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fold-text-visual {
+  display: inline;
+}
+
+.fold-text-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.fold-text-segment {
+  display: inline-block;
+  perspective: var(--fold-perspective, 700px);
+  vertical-align: baseline;
+}
+
+.fold-text-segment[data-fold-split='line'] {
+  display: block;
+}
+
+.fold-text-piece {
+  --fold-shade: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  position: relative;
+  display: inline-block;
+  backface-visibility: hidden;
+  transform-origin: 50% 0%;
+}
+
+.fold-text-piece[data-fold-hinge='bottom'] {
+  --fold-shade: linear-gradient(0deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.22) 42%, rgba(255, 255, 255, 0.26) 100%);
+  transform-origin: 50% 100%;
+}
+
+.fold-text-piece[data-fold-hinge='left'] {
+  --fold-shade: linear-gradient(90deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.22) 42%, rgba(255, 255, 255, 0.26) 100%);
+  transform-origin: 0% 50%;
+}
+
+.fold-text-piece[data-fold-hinge='right'] {
+  --fold-shade: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  transform-origin: 100% 50%;
+}
+
+.fold-text-piece[data-fold-style='blinds'] {
+  perspective: var(--fold-perspective, 700px);
+}
+
+.fold-text-slat {
+  position: relative;
+  display: inline-block;
+  backface-visibility: hidden;
+}
+
+.fold-text-slat[data-fold-slat='b'] {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.fold-text-piece::after,
+.fold-text-slat::after {
+  content: attr(data-fold-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: var(--fold-shade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: var(--fold-crease, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-text-piece,
+  .fold-text-slat {
+    transform: none !important;
+  }
+
+  .fold-text-piece::after,
+  .fold-text-slat::after {
+    opacity: 0 !important;
+  }
+}
 </style>
 <script>
 /*!
@@ -2361,62 +2472,79 @@ return function initClickSpark(options){
   return ()=>{cancelAnimationFrame(raf);root.removeEventListener('pointerdown',onPointerDown);root.removeEventListener('click',onClick);for(const burst of [...bursts])remove(burst);layer.remove()};
 };
 })();
-/* ---------- StrokeText (vanilla port of React Bits StrokeText JS-CSS, GSAP) ----------
-   Ported: solid stroke draw, wipe/fade/none fill, mount/hover/loop triggers, hoverRedraw, reduced motion.
-   Added: several lines (array of strings) inside one SVG so every line is drawn at the same size. */
-const mountStrokeText=(()=>{
- const NS='http://www.w3.org/2000/svg';let uidN=0;
- const wipeFrames=(b,from)=>{const end={x:b.x,y:b.y,width:b.width,height:b.height};
-  if(from==='right')return{start:{...end,x:b.x+b.width,width:0},end};
-  if(from==='top')return{start:{...end,height:0},end};
-  if(from==='bottom')return{start:{...end,y:b.y+b.height,height:0},end};
-  return{start:{...end,width:0},end}};
- const mk=(tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
- return function mountStrokeText(root,o){
-  o=Object.assign({lines:['Draw Attention'],strokeColor:'#A78BFA',fillColor:'currentColor',strokeWidth:1.4,drawDuration:1.6,fillDelay:.2,stagger:.05,ease:'power2.out',trigger:'mount',fillMode:'wipe',wipeFrom:'left',fontSize:128,fontWeight:800,fontFamily:'inherit',letterSpacing:-4,lineHeight:1.04,reverse:false,hoverRedraw:false,animate:true},o);
-  const gs=window.gsap;const id='stroke-text-wipe-'+(++uidN);
-  const lines=o.lines.map(String);
-  root.classList.add('stroke-text');if(o.trigger==='hover')root.classList.add('stroke-text--hover');
-  root.setAttribute('role','img');root.setAttribute('aria-label',lines.join(' '));
-  const svg=mk('svg',{class:'stroke-text__svg','aria-hidden':'true',preserveAspectRatio:'xMidYMid meet',viewBox:`0 ${-o.fontSize} 600 ${o.fontSize*1.3}`});svg.style.visibility='hidden';
-  const defs=mk('defs');const clip=mk('clipPath',{id,clipPathUnits:'userSpaceOnUse'});const wipe=mk('rect');clip.append(wipe);defs.append(clip);svg.append(defs);
-  const font=`font-family:${o.fontFamily};font-size:${o.fontSize}px;font-weight:${o.fontWeight};letter-spacing:${o.letterSpacing}px`;
-  const layer=(cls,attrs,charAttr)=>{const t=mk('text',Object.assign({class:cls,x:0,y:0,style:font},attrs));
-   lines.forEach((ln,li)=>Array.from(ln).forEach((ch,ci)=>{const s=mk('tspan');s.setAttribute(charAttr,'');if(ci===0&&li>0){s.setAttribute('x','0');s.setAttribute('dy',(o.lineHeight*o.fontSize)+'px')}s.textContent=ch;t.append(s)}));return t};
-  const outline=layer('stroke-text__stroke',{fill:'none',stroke:o.strokeColor,'stroke-width':o.strokeWidth,'stroke-linejoin':'round','stroke-linecap':'round'},'data-stroke-char');
-  const fillT=layer('stroke-text__fill',{fill:o.fillColor,stroke:'none'},'data-fill-char');if(o.fillMode==='wipe')fillT.setAttribute('clip-path',`url(#${id})`);
-  svg.append(outline,fillT);root.replaceChildren(svg);
-  const strokes=[...outline.querySelectorAll('[data-stroke-char]')],fills=[...fillT.querySelectorAll('[data-fill-char]')];
-  const dash=Math.max(o.fontSize*7,200);const fillOn=o.fillMode!=='none',useWipe=fillOn&&o.fillMode==='wipe';
-  const fillDur=Math.max(.4,o.drawDuration*.5);const stg=o.reverse?{each:o.stagger,from:'end'}:o.stagger;
-  let box=null,tl=null,redraw=null,dead=false;const targets=()=>[...strokes,...fills,wipe];
-  const measure=()=>{let b;try{b=outline.getBBox()}catch(e){return false}if(!b||!b.width)return false;const pad=Math.max(+o.strokeWidth||1,o.fontSize*.1);
-   const n={x:b.x-pad,y:b.y-pad,width:b.width+pad*2,height:b.height+pad*2};
-   if(box&&Math.abs(box.x-n.x)<.5&&Math.abs(box.y-n.y)<.5&&Math.abs(box.width-n.width)<.5&&Math.abs(box.height-n.height)<.5)return false;
-   box=n;svg.setAttribute('viewBox',`${n.x} ${n.y} ${n.width} ${n.height}`);root.style.setProperty('--stroke-text-width',n.width+'px');svg.style.visibility='';return true};
-  const setA=(el,a)=>{for(const k in a)el.setAttribute(k,a[k])};
-  const setEnd=()=>{if(gs)gs.killTweensOf(targets());strokes.forEach(s=>{s.style.strokeDasharray=dash;s.style.strokeDashoffset=0;s.style.strokeOpacity=1});fills.forEach(f=>f.style.opacity=fillOn?1:0);setA(wipe,fillOn?wipeFrames(box,o.wipeFrom).end:wipeFrames(box,o.wipeFrom).start)};
-  const build=()=>{const fr=wipeFrames(box,o.wipeFrom);gs.killTweensOf(targets());
-   gs.set(strokes,{strokeDasharray:dash,strokeDashoffset:dash,strokeOpacity:1});gs.set(fills,{opacity:useWipe?1:0});gs.set(wipe,{attr:fr.start});
-   const loop=o.trigger==='loop';const t=gs.timeline({paused:true,repeat:loop?-1:0,repeatDelay:loop?.9:0,yoyo:loop,defaults:{overwrite:'auto'}});
-   t.to(strokes,{strokeDashoffset:0,duration:o.drawDuration,ease:o.ease,stagger:stg},0);
-   if(useWipe)t.to(wipe,{attr:fr.end,duration:fillDur,ease:'power2.inOut'},o.drawDuration+o.fillDelay);
-   else if(fillOn)t.to(fills,{opacity:1,duration:fillDur,ease:'power2.out',stagger:stg},o.drawDuration+o.fillDelay);
-   return t};
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start=()=>{if(dead||!measure())return;
-   if(!gs||reduce||!o.animate||o.trigger==='hover'){setEnd();return}
-   tl&&tl.kill();tl=build();tl.play(0)};
-  const onEnter=()=>{if(!gs||reduce||!box)return;
-   if(o.trigger==='hover'){tl&&tl.kill();tl=build();tl.play(0);return}
-   if(!o.hoverRedraw||o.trigger==='loop'||(tl&&tl.progress()<1)||(redraw&&redraw.isActive()))return;
-   redraw&&redraw.kill();redraw=gs.timeline().to(strokes,{strokeOpacity:0,duration:.2,ease:'power1.out'}).set(strokes,{strokeDashoffset:dash,strokeOpacity:1}).to(strokes,{strokeDashoffset:0,duration:o.drawDuration*.8,ease:o.ease,stagger:stg})};
-  root.addEventListener('pointerenter',onEnter);
-  start();
-  /* web font arrives late: re-measure, keep the finished state if the draw already ran */
-  const refit=()=>{if(dead||!box)return start();const done=!tl||tl.progress()===1;if(measure()){if(done)setEnd();else{tl.kill();tl=build();tl.play(0)}}};
-  document.fonts&&document.fonts.ready&&document.fonts.ready.then(refit).catch(()=>{});
-  return()=>{dead=true;root.removeEventListener('pointerenter',onEnter);tl&&tl.kill();redraw&&redraw.kill();gs&&gs.killTweensOf(targets())};
+/* ---------- FoldText (vanilla port of React Bits FoldText JS-CSS, GSAP + ScrollTrigger) ---------- */
+const mountFoldText=(()=>{
+ const HINGES={top:{origin:'50% 0%',axis:'rotateX',sign:-1},bottom:{origin:'50% 100%',axis:'rotateX',sign:1},left:{origin:'0% 50%',axis:'rotateY',sign:1},right:{origin:'100% 50%',axis:'rotateY',sign:-1}};
+ const SLATS={rotateX:{origins:['50% 25%','50% 75%'],clips:['inset(-40% -20% 50% -20%)','inset(50% -20% -40% -20%)']},rotateY:{origins:['25% 50%','75% 50%'],clips:['inset(-40% 50% -40% -20%)','inset(-40% -20% -40% 50%)']}};
+ const FOLD_STYLES=['paper','blinds','flip'];const SLAT_DELAY=.24;
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ const el=(tag,cls,attrs)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(attrs)for(const k in attrs)if(attrs[k]!=null)e.setAttribute(k,attrs[k]);return e};
+ return function mountFoldText(root,o){
+  o=Object.assign({text:'Design unfolds',splitBy:'char',hinge:'top',foldStyle:'paper',duration:.65,stagger:.045,staggerFrom:'start',foldAngle:92,ease:'power3.out',perspective:700,creaseShading:.55,trigger:'mount',loopDelay:1.4,hoverRefold:false,refoldRadius:140,refoldAngle:45,fontSize:80,fontWeight:800,color:'currentColor',animate:true},o);
+  const gsap=window.gsap,ScrollTrigger=window.ScrollTrigger;
+  const safeHinge=HINGES[o.hinge]?o.hinge:'top',hingeConfig=HINGES[safeHinge];
+  const safeStyle=FOLD_STYLES.includes(o.foldStyle)?o.foldStyle:'paper';
+  const safeCrease=clamp(o.creaseShading,0,1),safeAngle=clamp(o.foldAngle,0,180),safeStagger=Math.max(0,o.stagger),safeDelay=Math.max(0,o.loopDelay),safeRadius=Math.max(1,o.refoldRadius),safeRefold=clamp(o.refoldAngle,0,180);
+  /* already-seen text (a re-render, not a new visit) starts unfolded */
+  const trigger=o.animate?o.trigger:'hover';const startsFolded=trigger!=='hover';
+  const text=String(o.text);
+  root.classList.add('fold-text');
+  root.style.setProperty('--fold-text-font-size',typeof o.fontSize==='number'?o.fontSize+'px':o.fontSize);
+  root.style.setProperty('--fold-text-font-weight',o.fontWeight);
+  root.style.setProperty('--fold-text-color',o.color);
+  root.style.setProperty('--fold-perspective',Math.max(120,o.perspective)+'px');
+  const sr=el('span','fold-text-sr-only');sr.textContent=text;
+  const vis=el('span','fold-text-visual',{'aria-hidden':'true'});
+  const piece=(content,isLine)=>{const seg=el('span','fold-text-segment',{'data-fold-split':isLine?'line':null});
+   if(safeStyle==='blinds'){const p=el('span','fold-text-piece',{'data-fold-hinge':safeHinge,'data-fold-style':'blinds'});if(startsFolded)p.style.opacity=0;
+    const a=el('span','fold-text-slat',{'data-fold-text':content});a.textContent=content;const b=el('span','fold-text-slat',{'data-fold-slat':'b','data-fold-text':content});b.textContent=content;p.append(a,b);seg.append(p)}
+   else{const p=el('span','fold-text-piece',{'data-fold-hinge':safeHinge,'data-fold-style':safeStyle,'data-fold-text':content});if(startsFolded)p.style.opacity=0;p.textContent=content;seg.append(p)}
+   return seg};
+  if(o.splitBy==='line')text.split('\n').forEach(l=>vis.append(piece(l||'\u00A0',true)));
+  else text.split(/(\s+)/).forEach(part=>{if(!part)return;
+   if(/^\s+$/.test(part)){part.split('\n').forEach((sp,i)=>{if(i>0)vis.append(el('br'));if(sp)vis.append(document.createTextNode(sp))});return}
+   if(o.splitBy==='word'){vis.append(piece(part));return}
+   const w=el('span','fold-text-word');Array.from(part).forEach(ch=>w.append(piece(ch)));vis.append(w)});
+  root.replaceChildren(sr,vis);
+  const elements=[...root.querySelectorAll('.fold-text-piece')];
+  if(!elements.length||!gsap){elements.forEach(e=>e.style.opacity='');return()=>{}}
+  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const {axis,sign,origin}=hingeConfig;const slats=SLATS[axis];
+  const unfoldEase=gsap.parseEase(reduceMotion?'power1.out':o.ease)||gsap.parseEase('power3.out');
+  const foldEase=gsap.parseEase(reduceMotion?'power1.in':'power2.in');
+  const angle=reduceMotion?0:safeStyle==='flip'?180:safeAngle;const crease=reduceMotion?0:safeCrease;
+  const refold=o.hoverRefold&&!reduceMotion?safeRefold:0;const lift=safeStyle==='flip'&&!reduceMotion?.45:0;
+  const unfoldDuration=reduceMotion?Math.min(o.duration,.22):o.duration;
+  const staggerVars={each:reduceMotion?Math.min(safeStagger,.02):safeStagger,from:o.staggerFrom};
+  const pieces=elements.map(element=>{const parts=safeStyle==='blinds'?[...element.children]:[element];
+   if(safeStyle==='blinds'){element.style.opacity='1';parts.forEach((part,i)=>{part.style.transformOrigin=slats.origins[i];if(i>0)part.style.clipPath=slats.clips[i]})}
+   else{element.style.transformOrigin=safeStyle==='flip'?'50% 50%':origin;element.style.backfaceVisibility=safeStyle==='flip'?'visible':''}
+   return{element,parts,t:startsFolded?0:1,f:0,r:0,aim:0}});
+  const shade=(p,tilt)=>String(crease*clamp(1-p+tilt/90,0,1));
+  const render=()=>{pieces.forEach(pc=>{const tilt=pc.r*refold;
+   if(safeStyle==='blinds'){let resting=tilt<.05;pc.parts.forEach((part,i)=>{const off=i*SLAT_DELAY;const open=unfoldEase(clamp((pc.t-off)/(1-SLAT_DELAY),0,1));const close=foldEase(clamp((pc.f-off)/(1-SLAT_DELAY),0,1));const p=open*(1-close);if(Math.abs(1-p)>.002)resting=false;
+     part.style.transform=`${axis}(${sign*((1-p)*angle+tilt)}deg)`;part.style.opacity=String(clamp(p,0,1));part.style.setProperty('--fold-crease',shade(p,tilt))});
+    pc.parts[0].style.clipPath=resting?'none':slats.clips[0];pc.parts[1].style.visibility=resting?'hidden':'visible';return}
+   const p=unfoldEase(pc.t)*(1-foldEase(pc.f));const rise=lift*Math.sin(Math.PI*clamp(p,0,1));const turn=`${axis}(${sign*((1-p)*angle+tilt)}deg)`;
+   pc.element.style.transform=rise>.001?`translateZ(${rise}em) ${turn}`:turn;pc.element.style.opacity=String(clamp(p,0,1));pc.element.style.setProperty('--fold-crease',shade(p,tilt))})};
+  let timeline=null,scrollTrigger=null;
+  const play=loop=>{timeline&&timeline.kill();timeline=gsap.timeline(Object.assign({onUpdate:render},loop?{repeat:-1,repeatDelay:.35}:{}));
+   timeline.fromTo(pieces,{t:0,f:0},{t:1,duration:unfoldDuration,ease:'none',stagger:staggerVars});
+   if(loop)timeline.to(pieces,{f:1,duration:unfoldDuration*.75,ease:'none',stagger:staggerVars},`+=${safeDelay}`);render()};
+  const handleEnter=()=>play(false);
+  if(trigger==='hover'){render();if(o.trigger==='hover')root.addEventListener('mouseenter',handleEnter)}
+  else if(trigger==='scroll'&&ScrollTrigger){render();scrollTrigger=ScrollTrigger.create({trigger:root,start:'top 82%',once:true,onEnter:handleEnter})}
+  else play(trigger==='loop');
+  let pointer=null,centers=null,measured=null,relaxing=false;
+  const measure=box=>{centers=pieces.map(pc=>{const r=pc.element.parentElement.getBoundingClientRect();return{x:r.left-box.left+r.width/2,y:r.top-box.top+r.height/2}});measured={width:box.width,height:box.height}};
+  const relax=(time,dt)=>{const step=Math.min(dt,64)/1000;let moving=false;pieces.forEach(pc=>{const rate=pc.aim>pc.r?14:6;pc.r+=(pc.aim-pc.r)*(1-Math.exp(-rate*step));if(Math.abs(pc.aim-pc.r)>.001)moving=true;else pc.r=pc.aim});render();if(!moving){gsap.ticker.remove(relax);relaxing=false}};
+  const aim=()=>{const box=root.getBoundingClientRect();const near=pointer&&pointer.x>box.left-safeRadius&&pointer.x<box.right+safeRadius&&pointer.y>box.top-safeRadius&&pointer.y<box.bottom+safeRadius;
+   if(near&&(!centers||Math.abs(box.width-measured.width)+Math.abs(box.height-measured.height)>1))measure(box);
+   let changed=false;pieces.forEach((pc,i)=>{let v=0;if(near){const c=centers[i];const d=Math.hypot(box.left+c.x-pointer.x,box.top+c.y-pointer.y)/safeRadius;if(d<1)v=1-d*d*(3-2*d)}if(v!==pc.aim)changed=true;pc.aim=v});
+   if(changed&&!relaxing){relaxing=true;gsap.ticker.add(relax)}};
+  const handleMove=e=>{pointer={x:e.clientX,y:e.clientY};aim()};const handleLeave=()=>{pointer=null;aim()};const handleScroll=()=>{if(pointer)aim()};
+  if(refold){window.addEventListener('pointermove',handleMove,{passive:true});window.addEventListener('scroll',handleScroll,{passive:true,capture:true});document.documentElement.addEventListener('pointerleave',handleLeave)}
+  return()=>{root.removeEventListener('mouseenter',handleEnter);window.removeEventListener('pointermove',handleMove);window.removeEventListener('scroll',handleScroll,{capture:true});document.documentElement.removeEventListener('pointerleave',handleLeave);gsap.ticker.remove(relax);scrollTrigger&&scrollTrigger.kill();timeline&&timeline.kill();gsap.killTweensOf(pieces)};
  };
 })();
 document.body.insertAdjacentHTML('afterbegin',SPRITE);
@@ -2622,7 +2750,7 @@ function home(){
  const hero=[byId['superlight-2'],byId['pro-x-2'],byId['rx-9070-xt']];
  const tiles=[['fps','uFps','superlight-2'],['stream','uStream','pro-x-2'],['ai','uAi','fury-beast-ddr5-6000-64'],['create','uCreate','r9-9950x'],['work','uWork','mx-master-3s'],['game','uGame','rx-9070-xt']];
  return `<section class="hx"><div class="lightfall-container lfbg" id="lfbg" aria-hidden="true"></div><div class="wrap hxg">
- <div class="hxt"><h1><span class="hst" id="hst" data-lines="${esc(L('Find what you need.|Check it before you buy.','Хэрэгтэйгээ ол.|Авахаасаа өмнө шалга.'))}">${L('Find what you need.<br>Check it before you buy.','Хэрэгтэйгээ ол.<br>Авахаасаа өмнө шалга.')}</span></h1>
+ <div class="hxt"><h1><span class="hft" id="hft" data-lines="${esc(L('Find what you need.|Check it before you buy.','Хэрэгтэйгээ ол.|Авахаасаа өмнө шалга.'))}">${L('Find what you need.<br>Check it before you buy.','Хэрэгтэйгээ ол.<br>Авахаасаа өмнө шалга.')}</span></h1>
  <p class="lead">${t('heroP')}</p>
  <div class="cta"><a class="btn pri big" href="#finder">${t('heroA')}</a><a class="arrow" href="#builder">${t('heroB')} <span>→</span></a></div>
  <dl class="hxn"><div><dt>${t('fProducts')}</dt><dd class="num">${P.length}</dd></div><div><dt>${t('fBrands')}</dt><dd class="num">${brands}</dd></div><div><dt>${t('fTools')}</dt><dd class="num">6</dd></div></dl></div>
@@ -3141,7 +3269,7 @@ function render(keepScroll){const h=(location.hash.slice(1)||'home');let html;
  app.innerHTML=html;chrome();
  $$('.nav>a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h.split('-')[0]||a.getAttribute('href')==='#'+h));const tb=$('#ddb');if(tb)tb.classList.toggle('on',['fps','builder','monitor','finder','compare'].includes(h));
  const toTop=!keepScroll&&curRoute!==h;if(toTop)window.scrollTo(0,0);
- curRoute=h;initAC(!keepScroll);initXV(!keepScroll);initLF();initST(!keepScroll);renderCatbar(h);
+ curRoute=h;initAC(!keepScroll);initXV(!keepScroll);initLF();initFT(!keepScroll);renderCatbar(h);
  /* old scroll animations restore the old scroll position when they are removed, so go to the top again afterwards */
  if(toTop){window.scrollTo(0,0);requestAnimationFrame(()=>{window.scrollTo(0,0);window.ScrollTrigger&&ScrollTrigger.update();if(h==='delivery'||h==='track')setTimeout(()=>$('#'+h)?.scrollIntoView(),60)})}
 }
@@ -3194,11 +3322,17 @@ function xvSection(){return `<section class="xv" id="xv"><div class="xvpin"><div
  <div class="xvfig" id="xvfig">${XVF.map((f,i)=>`<figure class="xf${f.fit==='contain'?' xfc':''}" data-i="${i}"><img src="${f.src}" alt="${esc(L(f.en,f.mn))}" loading="${i?'lazy':'eager'}"></figure>`).join('')}<p class="cred">${L('Images: Logitech G (official)','Зураг: Logitech G (албан ёсны)')}</p></div>
  </div></div></section>`}
 function xvSet(p){xvP=p;const n=XVF.length,pos=p*(n-1);$$('#xvfig .xf').forEach(f=>{const i=+f.dataset.i,o=Math.max(0,Math.min(1,1-Math.abs(pos-i)));f.style.opacity=o;f.style.transform=`scale(${1.06-.06*o})`;f.style.zIndex=o>.5?2:1});$$('.xvlist li').forEach((li,i)=>li.classList.toggle('on',Math.round(pos)===i));const r=$('#xvr');if(r&&document.activeElement!==r)r.value=Math.round(p*100)}
-/* Hero heading drawn with StrokeText (React Bits config) */
-let ST=null;
-function initST(animate){if(ST&&!ST.el.isConnected){ST.destroy();ST=null}const el=$('#hst');if(!el||(ST&&ST.el===el))return;
- let d=null;try{d=mountStrokeText(el,{lines:el.dataset.lines.split('|'),strokeColor:'#A78BFA',strokeWidth:1.4,drawDuration:1.6,fillDelay:0.2,stagger:0.05,ease:'power2.out',trigger:'mount',fillMode:'wipe',wipeFrom:'left',fontSize:128,fontWeight:800,letterSpacing:-4,hoverRedraw:true,animate})}catch(e){d=null}
- if(d)ST={el,destroy:d}}
+/* Hero heading: FoldText (React Bits config) */
+let FT=null;
+function initFT(animate){if(FT&&!FT.el.isConnected){FT.destroy();FT=null}const el=$('#hft');if(!el||(FT&&FT.el===el))return;
+ let d=null;try{d=mountFoldText(el,{text:el.dataset.lines.split('|').join('\n'),foldStyle:'paper',splitBy:'char',hinge:'top',trigger:'scroll',foldAngle:92,duration:0.65,stagger:0.045,staggerFrom:'start',ease:'power3.out',loopDelay:1.4,hoverRefold:true,refoldRadius:140,refoldAngle:45,perspective:700,creaseShading:0.55,fontSize:'clamp(3rem, 10vw, 7rem)',fontWeight:800,animate})}catch(e){d=null}
+ if(d){FT={el,destroy:d};fitFT()}}
+/* keep the longest word inside the hero column: the config size shrinks only when a word would not fit */
+const FT_SIZE='clamp(3rem, 10vw, 7rem)';
+function fitFT(){const el=$('#hft');if(!el)return;el.style.setProperty('--fold-text-font-size',FT_SIZE);const box=el.parentElement.clientWidth;if(!box)return;
+ const widest=Math.max(0,...[...el.querySelectorAll('.fold-text-word')].map(w=>w.offsetWidth));
+ if(widest>box){const px=parseFloat(getComputedStyle(el).fontSize);el.style.setProperty('--fold-text-font-size',Math.floor(px*box/widest*0.98)+'px')}}
+addEventListener('resize',()=>{clearTimeout(fitFT.t);fitFT.t=setTimeout(fitFT,120)});
 /* Phone category bar in the header */
 function renderCatbar(h){const el=$('#catbar');if(!el)return;const cur=(h||'').startsWith('shop-')?h.slice(5):(h==='shop'?'all':'');
  el.innerHTML=`<a href="#shop"${cur==='all'?' class="on" aria-current="page"':''}>${esc(L('All','Бүгд'))}</a>`+CATS.map(c=>`<a href="#shop-${c.id}"${cur===c.id?' class="on" aria-current="page"':''}>${esc(L(c.en,c.mn))}<span class="num">${prods(c.id).length}</span></a>`).join('');
