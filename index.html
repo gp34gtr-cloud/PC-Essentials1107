@@ -118,6 +118,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 12px;border-bottom:
    <a class="btn sm cartb" href="#cart" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><i id="cc">0</i></a>
   </div>
  </div>
+ <nav class="catbar" id="catbar" aria-label="Categories"></nav>
  <div class="mega" id="mega" hidden><div class="wrap" id="megaw"></div></div>
 </header>
 
@@ -661,6 +662,25 @@ html.dark .hx .hxc span{color:#5c5f66}
 <style>
 /* ClickSpark layer: white sparks, blended so they read on light and dark areas */
 .cspark{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:visible;mix-blend-mode:difference}
+</style>
+
+<style>
+/* Phone: categories as a swipeable row in the top bar */
+.catbar{display:none}
+@media(max-width:760px){
+ .catbar{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 16px 10px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 24px),transparent 100%)}
+ .catbar::-webkit-scrollbar{display:none}
+ .catbar a{flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;color:inherit;background:var(--bg);white-space:nowrap}
+ .catbar a .num{font-size:12px;color:var(--mute)}
+ .catbar a.on{background:var(--ink,#111214);border-color:var(--ink,#111214);color:#fff}
+ .catbar a.on .num{color:rgba(255,255,255,.7)}
+ html.dark .catbar a{background:transparent}
+ html.dark .catbar a.on{background:#fff;border-color:#fff;color:#111214}
+ html.dark .catbar a.on .num{color:#5c5f66}
+ .catl{display:none}
+ .catbar{scroll-padding-inline:16px}
+ .band>.rail{display:none}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -3029,7 +3049,7 @@ function render(keepScroll){const h=(location.hash.slice(1)||'home');let html;
  app.innerHTML=html;chrome();
  $$('.nav>a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h.split('-')[0]||a.getAttribute('href')==='#'+h));const tb=$('#ddb');if(tb)tb.classList.toggle('on',['fps','builder','monitor','finder','compare'].includes(h));
  if(!keepScroll){if(curRoute!==h){window.scrollTo(0,0);if(h==='delivery'||h==='track')setTimeout(()=>$('#'+h)?.scrollIntoView(),60)}}
- curRoute=h;initAC(!keepScroll);initXV(!keepScroll);initLF();
+ curRoute=h;initAC(!keepScroll);initXV(!keepScroll);initLF();renderCatbar(h);
 }
 const rerender=()=>{const y=window.scrollY;render(true);window.scrollTo(0,y)};
 window.addEventListener('hashchange',()=>{$$('.modal').forEach(m=>m.remove());const p=$('#ddp');if(p){p.hidden=true;$('#ddb').setAttribute('aria-expanded','false')}render()});
@@ -3076,6 +3096,10 @@ function xvSection(){return `<section class="xv" id="xv"><div class="xvpin"><div
  <div class="xvfig" id="xvfig">${XVF.map((f,i)=>`<figure class="xf${f.fit==='contain'?' xfc':''}" data-i="${i}"><img src="${f.src}" alt="${esc(L(f.en,f.mn))}" loading="${i?'lazy':'eager'}"></figure>`).join('')}<p class="cred">${L('Images: Logitech G (official)','Зураг: Logitech G (албан ёсны)')}</p></div>
  </div></div></section>`}
 function xvSet(p){xvP=p;const n=XVF.length,pos=p*(n-1);$$('#xvfig .xf').forEach(f=>{const i=+f.dataset.i,o=Math.max(0,Math.min(1,1-Math.abs(pos-i)));f.style.opacity=o;f.style.transform=`scale(${1.06-.06*o})`;f.style.zIndex=o>.5?2:1});$$('.xvlist li').forEach((li,i)=>li.classList.toggle('on',Math.round(pos)===i));const r=$('#xvr');if(r&&document.activeElement!==r)r.value=Math.round(p*100)}
+/* Phone category bar in the header */
+function renderCatbar(h){const el=$('#catbar');if(!el)return;const cur=(h||'').startsWith('shop-')?h.slice(5):(h==='shop'?'all':'');
+ el.innerHTML=`<a href="#shop"${cur==='all'?' class="on" aria-current="page"':''}>${esc(L('All','Бүгд'))}</a>`+CATS.map(c=>`<a href="#shop-${c.id}"${cur===c.id?' class="on" aria-current="page"':''}>${esc(L(c.en,c.mn))}<span class="num">${prods(c.id).length}</span></a>`).join('');
+ const on=el.querySelector('.on');if(on&&el.scrollWidth>el.clientWidth){const r=on.offsetLeft-16;if(r<el.scrollLeft||on.offsetLeft+on.offsetWidth>el.scrollLeft+el.clientWidth)el.scrollTo({left:r,behavior:'instant'})}}
 /* Lightfall hero background: exact settings from the React Bits config */
 let LF=null;
 function initLF(force){if(LF&&(force||!LF.el.isConnected)){LF.destroy();LF=null;const c=$('#lfbg canvas');if(c)c.remove()}const el=$('#lfbg');if(!el||(LF&&LF.el===el))return;const dark=document.documentElement.classList.contains('dark');
