@@ -684,6 +684,7 @@ html.dark .hx .hxc span{color:#5c5f66}
 
 <style>
 /* FoldText (React Bits) */
+.hxt h1 .fold-text{line-height:inherit;letter-spacing:inherit}
 .fold-text {
   display: inline-block;
   color: var(--fold-text-color, currentColor);
@@ -3325,10 +3326,10 @@ function xvSet(p){xvP=p;const n=XVF.length,pos=p*(n-1);$$('#xvfig .xf').forEach(
 /* Hero heading: FoldText (React Bits config) */
 let FT=null;
 function initFT(animate){if(FT&&!FT.el.isConnected){FT.destroy();FT=null}const el=$('#hft');if(!el||(FT&&FT.el===el))return;
- let d=null;try{d=mountFoldText(el,{text:el.dataset.lines.split('|').join('\n'),foldStyle:'paper',splitBy:'char',hinge:'top',trigger:'scroll',foldAngle:92,duration:0.65,stagger:0.045,staggerFrom:'start',ease:'power3.out',loopDelay:1.4,hoverRefold:true,refoldRadius:140,refoldAngle:45,perspective:700,creaseShading:0.55,fontSize:'clamp(3rem, 10vw, 7rem)',fontWeight:800,animate})}catch(e){d=null}
+ let d=null;try{d=mountFoldText(el,{text:el.dataset.lines.split('|').join('\n'),foldStyle:'paper',splitBy:'char',hinge:'top',trigger:'scroll',foldAngle:92,duration:0.65,stagger:0.045,staggerFrom:'start',ease:'power3.out',loopDelay:1.4,hoverRefold:true,refoldRadius:140,refoldAngle:45,perspective:700,creaseShading:0.55,fontSize:'inherit',fontWeight:800,animate})}catch(e){d=null}
  if(d){FT={el,destroy:d};fitFT()}}
 /* keep the longest word inside the hero column: the config size shrinks only when a word would not fit */
-const FT_SIZE='clamp(3rem, 10vw, 7rem)';
+const FT_SIZE='inherit';
 function fitFT(){const el=$('#hft');if(!el)return;el.style.setProperty('--fold-text-font-size',FT_SIZE);const box=el.parentElement.clientWidth;if(!box)return;
  const widest=Math.max(0,...[...el.querySelectorAll('.fold-text-word')].map(w=>w.offsetWidth));
  if(widest>box){const px=parseFloat(getComputedStyle(el).fontSize);el.style.setProperty('--fold-text-font-size',Math.floor(px*box/widest*0.98)+'px')}}
