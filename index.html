@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PC Essentials Mongolia</title>
 <meta name="description" content="PC Essentials — тоглоомын төхөөрөмж, PC эд анги, бүрэн сетап. Mongolia's gaming and PC hardware store.">
@@ -33,7 +35,7 @@
 :root{color-scheme:light;--bg:#ffffff;--ink:#0c1424;--mute:#566175;--line:#e1e6ee;--panel:#f2f5fa;--blue:#0b5cc4;--blue2:#0a4a9e;--sky:#dbe8fb;--red:#d7262e;--ok:#11804a;--warn:#a65d00;--onb:#ffffff}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:130px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,5.2vw,56px)}h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:19px;line-height:1.25}
@@ -103,7 +105,6 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 12px;border-bottom:
    <a href="#shop" data-t="nShop"></a><a href="#picks" data-t="nPicks"></a>
    <div class="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp"><span data-t="tools"></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="ddp" id="ddp" hidden>
-     <a href="#fps"><b data-t="nFps"></b><span data-t="ddFps"></span></a>
      <a href="#builder"><b data-t="nBuilder"></b><span data-t="ddBuild"></span></a>
      <a href="#monitor"><b data-t="nMonitor"></b><span data-t="ddMon"></span></a>
      <a href="#finder"><b data-t="nFinder"></b><span data-t="ddFind"></span></a>
@@ -682,6 +683,80 @@ html.dark .hx .hxc span{color:#5c5f66}
 }
 </style>
 
+<style>
+/* ===== PC builder v2 ===== */
+.pcb .lead2{margin:10px 0 28px;max-width:62ch;font-size:17px}
+.recw{background:var(--panel);padding:clamp(18px,2.6vw,30px);display:grid;gap:18px;margin-bottom:clamp(28px,4vw,48px)}
+.rech h2{font-size:clamp(22px,2.4vw,30px)}.rech p{margin-top:6px}
+.recc{display:grid;gap:10px}
+.recr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 36px;align-items:start;border-top:1px solid var(--line);padding-top:18px}
+.recr .kick{font-size:13px;font-weight:600;color:var(--red)}
+.recr h3{font-size:clamp(20px,2vw,26px);margin:4px 0 10px}
+.recr .recwhy{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.recbtn{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.recl{list-style:none;margin:0;padding:0;display:grid;font-size:14px}
+.recl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.recl li span{color:var(--mute)}.recl li b{font-weight:600}
+.pcg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.pcl{position:sticky;top:120px;display:grid;gap:16px}
+.holo{position:relative;border-radius:6px;overflow:hidden;background:radial-gradient(120% 85% at 50% 18%,#0c2a36 0%,#06141c 55%,#02080c 100%);aspect-ratio:420/460;max-height:62vh;margin:0 auto;width:100%;box-shadow:inset 0 0 0 1px rgba(103,232,249,.12)}
+.holo::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,rgba(103,232,249,.05) 0 1px,transparent 1px 4px)}
+.holo::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-2px;height:22%;pointer-events:none;background:linear-gradient(0deg,rgba(103,232,249,.16),transparent);z-index:1}
+.holo-svg{position:relative;display:block;width:100%;height:100%}
+.holo-float{animation:hfloat 7s ease-in-out infinite}
+@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.holo-svg .hp{fill:rgba(103,232,249,.07);stroke:#67e8f9;stroke-width:1.4;stroke-linejoin:round}
+.holo-svg .hp line,.holo-svg .hp path{fill:none}
+.holo-svg .hp.bad{stroke:#ff5a5f;fill:rgba(255,90,95,.1);animation:hbad 1.6s ease-in-out infinite}
+@keyframes hbad{50%{opacity:.55}}
+.holo-svg .ghost{fill:none;stroke:rgba(103,232,249,.2);stroke-dasharray:4 5;stroke-width:1}
+.holo-svg .gl{stroke:rgba(255,255,255,.045);stroke-width:10;fill:none}
+.holo-svg .hl{fill:#a5f3fc;stroke:none;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+.holo-svg .hp.bad .hl{fill:#ffb4b6}
+.holo-svg .hp.in [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:hdraw 1s cubic-bezier(.4,.1,.2,1) forwards}
+.holo-svg .hp.in{animation:hflash 1.1s ease-out}
+@keyframes hdraw{to{stroke-dashoffset:0}}
+@keyframes hflash{0%{opacity:0}20%{opacity:1}32%{opacity:.35}46%{opacity:1}}
+.holo-tag{position:absolute;left:14px;top:12px;z-index:3;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a5f3fc}
+.holo-tag b{color:#ff8a8d;font-weight:600}
+.cbox{display:grid;gap:12px}
+.cscore{display:flex;gap:16px;align-items:center}
+.cring{width:84px;height:84px;flex:none}
+.cscore>div{display:grid;gap:2px}.cscore .v{font-size:19px;font-family:Geologica,sans-serif;font-weight:600;letter-spacing:-.02em}
+.cscore .v.ok{color:var(--ok)}.cscore .v.warn{color:var(--warn)}.cscore .v.bad{color:var(--red)}
+.small{font-size:13px}
+.allc summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.pcsum{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:4px 0 0;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.pcsum dt{color:var(--mute)}.pcsum dd{margin:0;font-weight:600}
+.pcact{display:flex;gap:10px;flex-wrap:wrap}
+.bman{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.bman select{flex:1 1 200px;width:auto}
+.pslot{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.pslot.isbad select{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.psh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.psh label{margin:0;font-size:15px}.psh span{font-size:13px}
+.pexp{font-size:14px;display:grid;gap:4px}.pexp .gf{color:var(--ink)}
+.pexp details summary,.plain details summary{cursor:pointer;color:var(--mute);font-size:13px;font-weight:600;min-height:32px;display:flex;align-items:center}
+.pexp ul,.plain ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--mute);font-size:13.5px}
+.drv{display:flex;gap:6px}
+.plain{margin-top:16px;padding:14px 16px;background:var(--panel);display:grid;gap:4px;font-size:15px}
+.fitl{display:grid;gap:2px;padding:10px 12px;border-left:3px solid var(--ok);background:var(--panel);font-size:14px}
+.fitl.warn{border-color:var(--warn)}.fitl.bad{border-color:var(--red)}.fitl span{color:var(--mute)}
+.fitl.ok b{color:var(--ok)}.fitl.bad b{color:var(--red)}.fitl.warn b{color:var(--warn)}
+@media(max-width:900px){.pcg{grid-template-columns:minmax(0,1fr)}.pcl{position:static}.holo{max-height:none;max-width:460px}.recr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.recl li{grid-template-columns:6.5em minmax(0,1fr)}.seg button{padding:0 12px}}
+</style>
+
+<style>
+/* 3D PC preview */
+.v3box{position:relative;width:100%;aspect-ratio:1/1.04;max-height:70vh;margin:0 auto;overflow:hidden;background:radial-gradient(80% 65% at 50% 32%,#47494d 0%,#2a2b2e 48%,#151618 100%)}
+.v3d,.v3wrap{position:absolute;inset:0}
+.v3wrap canvas{display:block;width:100%;height:100%;cursor:grab}
+.v3wrap canvas:active{cursor:grabbing}
+.v3hint{position:absolute;right:12px;bottom:10px;font-size:12px;color:rgba(255,255,255,.55);pointer-events:none}
+.v3tag{position:absolute;left:12px;top:10px;font-size:12px;font-weight:600;color:#ff8a85;pointer-events:none}
+.v3msg{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.6);font-size:14px;text-align:center;padding:16px}
+.v3fb{position:absolute;inset:0;background:#06141c}.v3fb .v3msg{inset:auto 0 0 0;color:#a5f3fc;font-size:12px;place-items:end center}
+@media(max-width:900px){.v3box{max-height:none;max-width:520px}}
+</style>
 <script>
 /*!
  * GSAP 3.12.5
@@ -2354,6 +2429,428 @@ return function initClickSpark(options){
 })();
 document.body.insertAdjacentHTML('afterbegin',SPRITE);
 {
+/* ================= PC BUILDER v2: recommendation, compatibility score, plain-language parts, hologram ================= */
+
+/* ---- Ready-made builds by use and budget. Every one passes check() with no problems (verified by the test suite). ---- */
+const REC_USES=[
+ {id:'game',en:'Gaming',mn:'Тоглоом'},
+ {id:'ai',en:'AI & machine learning',mn:'AI, машин сургалт'},
+ {id:'stream',en:'Streaming & video',mn:'Стрим, видео'},
+ {id:'work',en:'Study & work',mn:'Хичээл, ажил'}];
+const REC_BUDS=[{id:'low',en:'Budget',mn:'Хэмнэлттэй'},{id:'mid',en:'Mid-range',mn:'Дунд'},{id:'high',en:'High-end',mn:'Өндөр'}];
+const REC={
+ game:{
+  low:{parts:{cpu:'r5-7600x',board:'b650m-aorus-elite',ram:'fury-beast-ddr5-5600-32',gpu:'arc-b580',storage:['p3-plus-1tb'],psu:'mag-a650bn',case:'h5-flow-2024',cooler:'ak400'},
+   why:[['Smooth 1080p gaming in most titles at high settings.','Ихэнх тоглоомыг 1080p, өндөр тохиргоонд жигд тоглоно.'],['Arc B580 has 12 GB of video memory, more than most cards at this level.','Arc B580 нь 12 ГБ видео санах ойтой, энэ түвшний ихэнх картаас их.'],['DDR5 memory and an AM5 board leave room to upgrade later.','DDR5 санах ой, AM5 хавтан дараа сайжруулах боломж үлдээнэ.']]},
+  mid:{parts:{cpu:'r5-7600x',board:'b650m-aorus-elite',ram:'vengeance-ddr5-6000-32',gpu:'rtx-5070',storage:['sn850x-1tb'],psu:'focus-gx-750',case:'4000d-airflow',cooler:'peerless-assassin-120-se'},
+   why:[['Built for 1440p at high settings and high refresh rates.','1440p, өндөр тохиргоо, өндөр давтамжид зориулсан.'],['RTX 5070 supports DLSS 4 frame generation.','RTX 5070 нь DLSS 4 кадр үүсгэлтийг дэмжинэ.'],['AM5 board: a faster Ryzen can drop in later.','AM5 хавтан: дараа нь илүү хурдан Ryzen суулгаж болно.']]},
+  high:{parts:{cpu:'r7-9800x3d',board:'rog-x870e-e',ram:'trident-z5-neo-6000-32',gpu:'rtx-5080',storage:['990-pro-2tb'],psu:'rm850x',case:'lancool-216',cooler:'liquid-freezer-iii-360'},
+   why:[['Ryzen 7 9800X3D is the fastest gaming CPU in our catalog.','Ryzen 7 9800X3D бол манай каталогийн хамгийн хурдан тоглоомын CPU.'],['RTX 5080 handles 1440p at the highest settings and 4K.','RTX 5080 нь 1440p-г хамгийн өндөр тохиргоонд, мөн 4K-г даана.'],['2 TB fast SSD holds a large game library.','2 ТБ хурдан SSD олон тоглоом багтаана.']]}},
+ ai:{
+  low:{parts:{cpu:'r5-7600x',board:'b650m-aorus-elite',ram:'vengeance-ddr5-6000-32',gpu:'rtx-5060-ti-16',storage:['sn850x-1tb'],psu:'focus-gx-750',case:'4000d-airflow',cooler:'peerless-assassin-120-se'},
+   why:[['16 GB of video memory: the cheapest way in our catalog to run local AI models.','16 ГБ видео санах ой: манай каталогт локал AI загвар ажиллуулах хамгийн хямд арга.'],['NVIDIA (CUDA) is what most AI software supports first.','Ихэнх AI программ NVIDIA (CUDA)-г түрүүлж дэмждэг.'],['Also a capable 1080p gaming PC.','1080p тоглоомд ч сайн.']]},
+  mid:{parts:{cpu:'r7-7800x3d',board:'mag-b650-tomahawk',ram:'fury-beast-ddr5-6000-64',gpu:'rtx-5070-ti',storage:['990-pro-2tb'],psu:'rm850x',case:'lancool-216',cooler:'peerless-assassin-120-se'},
+   why:[['RTX 5070 Ti: 16 GB of fast GDDR7 memory for image and language models.','RTX 5070 Ti: зураг, хэлний загварт 16 ГБ хурдан GDDR7 санах ой.'],['64 GB of system memory for datasets and tools running side by side.','Өгөгдөл, олон хэрэгсэл зэрэг ажиллуулахад 64 ГБ санах ой.'],['2 TB SSD for models, which are often several GB each.','Загварууд тус бүр хэдэн ГБ байдаг тул 2 ТБ SSD.']]},
+  high:{parts:{cpu:'r9-9950x',board:'rog-x870e-e',ram:'fury-beast-ddr5-6000-64',gpu:'rtx-5090',storage:['990-pro-2tb','t705-2tb'],psu:'vertex-gx-1200',case:'o11-dynamic-evo',cooler:'liquid-freezer-iii-360'},
+   why:[['RTX 5090: 32 GB of video memory fits much larger models.','RTX 5090: 32 ГБ видео санах ойд хамаагүй том загвар багтана.'],['16-core Ryzen 9 9950X for data preparation and compiling.','Өгөгдөл бэлтгэх, код хөрвүүлэхэд 16 цөмт Ryzen 9 9950X.'],['1200 W power supply leaves headroom for the 575 W card.','575 Вт картад 1200 Вт тэжээл нөөц үлдээнэ.']]}},
+ stream:{
+  low:{parts:{cpu:'r5-7600x',board:'b650m-aorus-elite',ram:'vengeance-ddr5-6000-32',gpu:'rtx-5060',storage:['sn850x-1tb'],psu:'mag-a650bn',case:'h5-flow-2024',cooler:'ak400'},
+   why:[['NVIDIA’s built-in encoder streams without slowing the game much.','NVIDIA-ийн суурилуулсан кодлогч тоглоомыг бараг удаашруулалгүй стримлэнэ.'],['32 GB memory for the game, OBS and browser together.','Тоглоом, OBS, хөтчийг зэрэг ажиллуулахад 32 ГБ.'],['Good 1080p gaming too.','1080p тоглоомд ч сайн.']]},
+  mid:{parts:{cpu:'u7-265k',board:'tuf-z890-plus',ram:'vengeance-ddr5-6000-32',gpu:'rtx-5070',storage:['990-pro-2tb'],psu:'rm850x',case:'fractal-north',cooler:'peerless-assassin-120-se'},
+   why:[['20-core Core Ultra 7 is fast for video editing and exports.','20 цөмт Core Ultra 7 видео засвар, экспортод хурдан.'],['RTX 5070 encodes streams and gives 1440p gaming.','RTX 5070 стрим кодлож, 1440p тоглоом гаргана.'],['2 TB SSD for recordings and projects.','Бичлэг, төсөлд 2 ТБ SSD.']]},
+  high:{parts:{cpu:'r9-9950x',board:'rog-x870e-e',ram:'fury-beast-ddr5-6000-64',gpu:'rtx-5080',storage:['990-pro-2tb','t705-2tb'],psu:'rm1000x',case:'o11-dynamic-evo',cooler:'liquid-freezer-iii-360'},
+   why:[['16 cores and 64 GB memory for 4K editing and effects.','4K засвар, эффектэд 16 цөм, 64 ГБ санах ой.'],['Separate fast drives for projects and cache.','Төсөл, кэшэд тусдаа хурдан диск.'],['RTX 5080 speeds up editing apps and streams at the same time.','RTX 5080 засварын программыг хурдасгаж, зэрэг стримлэнэ.']]}},
+ work:{
+  low:{parts:{cpu:'r5-7600x',board:'b650m-aorus-elite',ram:'fury-beast-ddr5-5600-32',gpu:null,storage:['p3-plus-1tb'],psu:'mag-a650bn',case:'h5-flow-2024',cooler:'ak400'},
+   why:[['No graphics card needed: the CPU has graphics built in.','Видео карт хэрэггүй: CPU-д график суурилуулсан.'],['Fast for office work, browsing, study and light photo editing.','Оффис, интернэт, хичээл, энгийн зураг засварт хурдан.'],['A graphics card can be added later for gaming.','Дараа нь тоглоомд видео карт нэмж болно.']]},
+  mid:{parts:{cpu:'u5-245k',board:'tuf-z890-plus',ram:'vengeance-ddr5-6000-32',gpu:'rtx-5060',storage:['990-pro-2tb'],psu:'focus-gx-750',case:'4000d-airflow',cooler:'peerless-assassin-120-se'},
+   why:[['14-core Core Ultra 5 handles many apps at once.','14 цөмт Core Ultra 5 олон программ зэрэг даана.'],['RTX 5060 for design apps, video calls on several screens and some gaming.','Дизайны программ, олон дэлгэц, бага зэрэг тоглоомд RTX 5060.'],['Quiet air cooling in a case with plenty of airflow.','Агаар сайн урсдаг кейсэд чимээ багатай хөргөлт.']]},
+  high:{parts:{cpu:'u7-265k',board:'tuf-z890-plus',ram:'fury-beast-ddr5-6000-64',gpu:'rtx-5070',storage:['990-pro-2tb'],psu:'rm850x',case:'fractal-north',cooler:'nh-d15-g2'},
+   why:[['20 cores and 64 GB memory for programming, 3D and virtual machines.','Програмчлал, 3D, виртуал машинд 20 цөм, 64 ГБ санах ой.'],['Noctua NH-D15 G2 keeps it very quiet under load.','Noctua NH-D15 G2 ачаалалд маш чимээгүй байлгана.'],['RTX 5070 for GPU-accelerated apps and gaming.','GPU хурдасгалтай программ, тоглоомд RTX 5070.']]}}
+};
+const recName=(u,b)=>L(REC_USES.find(x=>x.id===u).en+' · '+REC_BUDS.find(x=>x.id===b).en,REC_USES.find(x=>x.id===u).mn+' · '+REC_BUDS.find(x=>x.id===b).mn);
+function loadRec(u,b){const r=REC[u][b];const name=recName(u,b);const parts=JSON.parse(JSON.stringify(r.parts));if(!parts.gpu)delete parts.gpu;
+ let bl=S.builds.find(x=>x.rec===u+'-'+b);if(bl){bl.parts=parts;bl.name=name}else{bl={id:uid(),name,rec:u+'-'+b,parts};S.builds.push(bl)}S.cur=bl.id;save()}
+
+/* ---- Plain-language explanations ---- */
+const SLOT_INFO={
+ cpu:['The brain: runs games and apps.','Тархи: тоглоом, программыг ажиллуулна.'],
+ board:['Connects every part. Must match the CPU.','Бүх эд ангийг холбоно. CPU-тэй таарах ёстой.'],
+ ram:['Short-term memory for open games and apps.','Нээлттэй тоглоом, программын түр санах ой.'],
+ gpu:['Draws the picture. Matters most for games and AI.','Дүрс зурна. Тоглоом, AI-д хамгийн чухал.'],
+ storage:['Keeps Windows, games and files.','Windows, тоглоом, файлыг хадгална.'],
+ psu:['Powers everything. Needs enough watts.','Бүгдийг тэжээнэ. Хангалттай ватт хэрэгтэй.'],
+ case:['The box. Must fit the board, card and cooler.','Хайрцаг. Хавтан, карт, хөргөгч багтах ёстой.'],
+ cooler:['Keeps the CPU cool and quiet.','CPU-г сэрүүн, чимээгүй байлгана.']};
+const B2=(en,mn)=>({en,mn});
+function goodFor(p){const s=p.s||{};const o=[];
+ if(p.cat==='cpu'){o.push(s.gi>=150?B2('Top-tier gaming','Тоглоомд дээд зэрэглэл'):s.gi>=125?B2('Strong gaming','Тоглоомд хүчтэй'):B2('Solid 1080p gaming','1080p тоглоомд сайн'));
+  if(s.mi>=250)o.push(B2('heavy multitasking: editing, 3D, AI data work','хүнд ажил: засвар, 3D, AI өгөгдөл'));
+  o.push(s.igpu?B2('has built-in graphics','график суурилуулсан'):B2('needs a graphics card','видео карт шаардлагатай'))}
+ if(p.cat==='gpu'){o.push(s.idx>=300?B2('4K at high settings','4K, өндөр тохиргоо'):s.idx>=220?B2('1440p high refresh, and 4K','1440p өндөр давтамж, мөн 4K'):s.idx>=170?B2('1440p at high settings','1440p, өндөр тохиргоо'):s.idx>=110?B2('1080p at high settings','1080p, өндөр тохиргоо'):B2('1080p at medium to high settings','1080p, дунд-өндөр тохиргоо'));
+  o.push(s.vram>=16?B2(s.vram+' GB memory: good for AI models','AI загварт тохиромжтой '+s.vram+' ГБ санах ой'):s.vram<=8?B2('8 GB memory can be tight in the newest games','8 ГБ санах ой шинэ тоглоомд хүрэлцэхгүй байж болно'):B2(s.vram+' GB memory',s.vram+' ГБ санах ой'))}
+ if(p.cat==='ram')o.push(s.gb>=64?B2('AI, video editing and virtual machines','AI, видео засвар, виртуал машин'):s.gb>=32?B2('gaming plus streaming and many browser tabs','тоглоом, стрим, олон таб зэрэг'):B2('enough for gaming','тоглоомд хангалттай'));
+ if(p.cat==='storage')o.push(s.gen===5?B2('the fastest SSD type; helps most with huge files','хамгийн хурдан SSD; том файлд илүү тус'):s.m2?B2('fast SSD: Windows and games load in seconds','хурдан SSD: Windows, тоглоом секундэд ачаална'):/HDD/.test(s.iface)?B2('cheap space for files; too slow for games','файлд хямд зай; тоглоомд удаан'):B2('slower SSD, still far faster than a hard drive','удаан SSD, гэхдээ хатуу дискээс хамаагүй хурдан'));
+ if(p.cat==='psu')o.push(s.watt>=1000?B2('top graphics cards like the RTX 5090','RTX 5090 зэрэг дээд картад'):s.watt>=750?B2('most gaming builds with headroom','ихэнх тоглоомын угсралтад нөөцтэй'):B2('budget and mid-range builds','хэмнэлттэй, дунд угсралтад'));
+ if(p.cat==='cooler')o.push(s.kind==='aio'?B2('liquid cooling: quiet under heavy load, clean look','шингэн хөргөлт: ачаалалд чимээгүй, цэвэрхэн'):s.height<60?B2('low-profile for small cases and light CPUs','жижиг кейс, бага чадлын CPU-д нам'):B2('tower air cooler: reliable, no pump','цамхаг агаар хөргөгч: найдвартай, помпгүй'));
+ if(p.cat==='case')o.push(s.ffs.includes('ATX')?B2('full-size builds','бүтэн хэмжээний угсралт'):B2('small Mini-ITX builds','жижиг Mini-ITX угсралт'));
+ if(p.cat==='board')o.push(/^X|^Z/.test(s.chipset)?B2('high-end: more ports, drives and tuning','өндөр зэрэглэл: олон порт, диск, тохируулга'):B2('mainstream: everything most people need','энгийн: ихэнх хүнд хэрэгтэй бүгд'));
+ const s2=o.map(x=>L(x.en,x.mn)).join(' · ');return s2.charAt(0).toUpperCase()+s2.slice(1)}
+const YR={zen5:2024,zen4:2022,zen3:2020,raptor:2023,alder:2021,arrow:2024};
+function decode(p){const s=p.s||{},n=p.name;const o=[];const E=(en,mn)=>o.push([en,mn]);
+ if(p.cat==='cpu'){let m;
+  if((m=n.match(/Core Ultra (\d) (\d)(\d\d)(K?F?)/))){E(`Core Ultra ${m[1]} = Intel’s ${m[1]==='5'?'mid':m[1]==='7'?'upper':'top'} tier (5 mid, 7 upper, 9 top).`,`Core Ultra ${m[1]} = Intel-ийн ${m[1]==='5'?'дунд':m[1]==='7'?'дээд-дунд':'дээд'} түвшин (5 дунд, 7 дээд-дунд, 9 дээд).`);E(`${m[2]}${m[3]} = Series 2 (2024). A higher number is faster within the tier.`,`${m[2]}${m[3]} = 2-р цуврал (2024). Түвшин дотроо том тоо нь хурдан.`)}
+  else if((m=n.match(/Core i(\d)-(\d\d)(\d{3})(K?F?)/))){E(`i${m[1]} = Intel’s ${({3:'entry',5:'mid',7:'upper',9:'top'})[m[1]]} tier (i3 entry, i5 mid, i7 upper, i9 top).`,`i${m[1]} = Intel-ийн ${({3:'анхан',5:'дунд',7:'дээд-дунд',9:'дээд'})[m[1]]} түвшин (i3 анхан, i5 дунд, i7 дээд-дунд, i9 дээд).`);E(`${m[2]} = ${m[2]}th generation (${YR[s.gen]}).`,`${m[2]} = ${m[2]}-р үе (${YR[s.gen]}).`)}
+  else if((m=n.match(/Ryzen (\d) (\d)(\d{3})(X3D|X)?/))){E(`Ryzen ${m[1]} = AMD’s ${m[1]==='5'?'mid':m[1]==='7'?'upper':'top'} tier (5 mid, 7 upper, 9 top).`,`Ryzen ${m[1]} = AMD-ийн ${m[1]==='5'?'дунд':m[1]==='7'?'дээд-дунд':'дээд'} түвшин (5 дунд, 7 дээд-дунд, 9 дээд).`);E(`${m[2]}${m[3]} = Ryzen ${m[2]}000 series (${YR[s.gen]}).`,`${m[2]}${m[3]} = Ryzen ${m[2]}000 цуврал (${YR[s.gen]}).`)}
+  if(/X3D/.test(n))E('X3D = extra “3D V-Cache” memory on the chip: the best type for gaming.','X3D = чип дээрх нэмэлт “3D V-Cache”: тоглоомд хамгийн тохиромжтой төрөл.');
+  else if(/\dX\b/.test(n))E('X = higher clock speeds.','X = өндөр давтамж.');
+  if(/\dKF?\b/.test(n))E('K = unlocked, can be overclocked.','K = түгжээгүй, хурдыг нэмэгдүүлж болно.');
+  if(/\dK?F\b/.test(n))E('F = no built-in graphics: you need a graphics card.','F = график суурилуулаагүй: видео карт хэрэгтэй.');
+  E(`${s.cores} cores / ${s.threads} threads: more cores help with editing, streaming and many apps at once. Socket ${s.socket}: the motherboard must have the same.`,`${s.cores} цөм / ${s.threads} урсгал: олон цөм засвар, стрим, олон программд тустай. ${s.socket} сокет: эх хавтан ижил байх ёстой.`)}
+ if(p.cat==='gpu'){let m;
+  if((m=n.match(/RTX (\d\d)(\d\d)( Ti)?( Super)?/))){E(`RTX = NVIDIA gaming card with ray tracing and DLSS. ${m[1]} = RTX ${m[1]} series (${m[1]==='50'?'2025':'2022'}).`,`RTX = ray tracing, DLSS-тэй NVIDIA тоглоомын карт. ${m[1]} = RTX ${m[1]} цуврал (${m[1]==='50'?'2025':'2022'}).`);E(`${m[2]} = tier: 60 entry, 70 mid, 80 high, 90 top.`,`${m[2]} = түвшин: 60 анхан, 70 дунд, 80 өндөр, 90 дээд.`);if(m[3])E('Ti = a faster version of the same tier.','Ti = ижил түвшний илүү хурдан хувилбар.');if(m[4])E('Super = a refreshed, faster version.','Super = шинэчилсэн, илүү хурдан хувилбар.')}
+  else if((m=n.match(/RX (\d)(\d)(\d\d)( XT)?/))){E(`RX ${m[1]}000 = AMD Radeon series (${m[1]==='9'?'2025':'2023'}).`,`RX ${m[1]}000 = AMD Radeon цуврал (${m[1]==='9'?'2025':'2023'}).`);if(m[2]==='0')E(`${m[3]} = tier: 60 mid-range, 70 upper.`,`${m[3]} = түвшин: 60 дунд, 70 дээд-дунд.`);else E(`${m[2]}${m[3]} = tier: 600 entry, 700 mid, 800 upper, 900 top.`,`${m[2]}${m[3]} = түвшин: 600 анхан, 700 дунд, 800 дээд-дунд, 900 дээд.`);if(m[4])E('XT = a faster version of the same tier.','XT = ижил түвшний илүү хурдан хувилбар.')}
+  else if(/Arc B(\d)/.test(n)){E('Arc B = Intel’s second generation “Battlemage” cards (2024).','Arc B = Intel-ийн 2-р үеийн “Battlemage” карт (2024).');E('580 = mid-range tier.','580 = дунд түвшин.')}
+  E(`${s.vram} GB video memory (${s.mem}). Uses about ${s.tbp} W; ${s.psu} W power supply or more recommended.`,`${s.vram} ГБ видео санах ой (${s.mem}). Ойролцоогоор ${s.tbp} Вт хэрэглэнэ; ${s.psu} Вт ба түүнээс дээш тэжээл зөвлөнө.`)}
+ if(p.cat==='ram'){E(`${s.type} = memory type. It must match the motherboard (DDR4 and DDR5 do not fit each other).`,`${s.type} = санах ойн төрөл. Эх хавтантай таарах ёстой (DDR4, DDR5 хоорондоо таарахгүй).`);E(`${s.speed} = speed in MT/s: higher is faster. CL${s.cl} = delay: lower is better.`,`${s.speed} = хурд (MT/s): их нь хурдан. CL${s.cl} = саатал: бага нь сайн.`);E(`${s.gb} GB as ${s.kit} sticks. Two sticks run in faster “dual channel”.`,`${s.gb} ГБ, ${s.kit} ширхэг. Хоёр ширхэг нь хурдан “хоёр суваг”-аар ажиллана.`);E(`${s.profile} = one switch in the BIOS sets the rated speed.`,`${s.profile} = BIOS-д нэг тохиргоогоор зарласан хурдыг идэвхжүүлнэ.`)}
+ if(p.cat==='storage'){if(s.m2)E(`M.2 NVMe = small SSD that plugs straight into the motherboard. PCIe ${s.gen}.0 = connection generation.`,`M.2 NVMe = эх хавтанд шууд залгадаг жижиг SSD. PCIe ${s.gen}.0 = холболтын үе.`);else if(/HDD/.test(s.iface))E('Hard drive (HDD): spinning disk, cheap per TB but slow.','Хатуу диск (HDD): эргэдэг диск, ТБ-д хямд ч удаан.');else E('2.5" SATA SSD: connects with a cable; slower than M.2 but much faster than a hard drive.','2.5" SATA SSD: кабелиар холбогдоно; M.2-оос удаан ч хатуу дискээс хамаагүй хурдан.');
+  E(`${s.read.toLocaleString('en-US')} MB/s read. ${s.gb>=2000?'2 TB':'1 TB'} holds roughly ${s.gb>=2000?'20':'10'} large games.`,`Унших хурд ${s.read.toLocaleString('en-US')} МБ/с. ${s.gb>=2000?'2 ТБ-д':'1 ТБ-д'} ойролцоогоор ${s.gb>=2000?'20':'10'} том тоглоом багтана.`)}
+ if(p.cat==='psu'){E(`${s.watt} W = the most power it can deliver.`,`${s.watt} Вт = өгч чадах дээд хүч.`);E(`${s.eff} = efficiency (Bronze, Gold, Platinum): higher wastes less electricity as heat.`,`${s.eff} = үр ашиг (Bronze, Gold, Platinum): өндөр нь цахилгааныг дулаан болгож бага алдана.`);if(s.atx3)E('ATX 3 = newest standard, with the 16-pin cable new graphics cards use.','ATX 3 = шинэ стандарт, шинэ видео картын 16-pin кабельтай.');if(s.modular==='Full')E('Fully modular: connect only the cables you need, for a tidier build.','Бүрэн модуль: зөвхөн хэрэгтэй кабелиа залгана, цэвэрхэн.');if(s.form==='SFX')E('SFX = small size for compact cases.','SFX = жижиг кейсэд зориулсан бага хэмжээ.')}
+ if(p.cat==='board'){const c=s.chipset;E(`${c} = chipset. ${/^X/.test(c)?'X = AMD high-end: more ports, drives and tuning.':/^Z/.test(c)?'Z = Intel high-end, supports overclocking.':'B = mainstream: everything most people need.'}${/E$/.test(c)?' E = PCIe 5.0 for the graphics card and SSD.':''}`,`${c} = чипсет. ${/^X/.test(c)?'X = AMD-ийн өндөр зэрэглэл: олон порт, диск, тохируулга.':/^Z/.test(c)?'Z = Intel-ийн өндөр зэрэглэл, хурд нэмэгдүүлэлт дэмжинэ.':'B = энгийн: ихэнх хүнд хэрэгтэй бүгд.'}${/E$/.test(c)?' E = видео карт, SSD-д PCIe 5.0.':''}`);
+  E(`${s.socket} socket: only CPUs with the same socket fit. ${s.ff} = board size. Memory: ${s.mem}.`,`${s.socket} сокет: зөвхөн ижил сокеттой CPU таарна. ${s.ff} = хавтангийн хэмжээ. Санах ой: ${s.mem}.`);
+  E(`${s.m2} M.2 SSD slots, ${s.dimm} memory slots${/WiFi/.test(n)?', WiFi built in':''}.`,`${s.m2} M.2 SSD үүр, ${s.dimm} санах ойн үүр${/WiFi/.test(n)?', WiFi-тай':''}.`)}
+ if(p.cat==='case')E(`Fits ${s.ffs.join(', ')} boards, graphics cards up to ${s.gpu} mm, air coolers up to ${s.cooler} mm tall and radiators up to ${s.rad} mm. Power supply: ${s.psu.join('/')}.`,`${s.ffs.join(', ')} хавтан, ${s.gpu} мм хүртэл видео карт, ${s.cooler} мм өндөр агаар хөргөгч, ${s.rad} мм радиатор багтана. Тэжээл: ${s.psu.join('/')}.`);
+ if(p.cat==='cooler'){E(s.kind==='aio'?`All-in-one liquid cooler: pump on the CPU, ${s.rad} mm radiator with fans on the case.`:`Air cooler, ${s.height} mm tall: check that the case has room.`,s.kind==='aio'?`Шингэн хөргөгч: CPU дээр помп, кейсэд сэнстэй ${s.rad} мм радиатор.`:`Агаар хөргөгч, ${s.height} мм өндөр: кейст зай байгааг шалгана.`);E(`Comfortable with CPUs up to about ${s.cls} W (rule of thumb).`,`Ойролцоогоор ${s.cls} Вт хүртэлх CPU-д тохиромжтой (ерөнхий дүрэм).`)}
+ return o.map(x=>L(x[0],x[1]))}
+
+/* ---- Compatibility score ---- */
+const NEED=['cpu','board','ram','storage','psu','case','cooler'];
+function partsChosen(pt){const need=NEED.concat(byId[pt.cpu]&&!byId[pt.cpu].s.igpu?['gpu']:pt.gpu?['gpu']:[]);const have=need.filter(k=>k==='storage'?(pt.storage||[]).length:pt[k]);return{have:have.length,need:need.length}}
+function compat(pt,R){const bad=R.filter(x=>x.lvl==='bad').length,warn=R.filter(x=>x.lvl==='warn').length;const pc=partsChosen(pt);
+ if(!pc.have)return{score:null,bad,warn,pc};let score=100-30*bad-6*warn;if(bad)score=Math.min(score,45);score=Math.max(0,score);return{score,bad,warn,pc}}
+function verdict(c){if(c.score==null)return[L('Pick parts to see the score','Оноо харахын тулд эд анги сонгоно уу'),''];
+ if(c.bad)return[L(c.bad===1?'Won’t work: 1 problem to fix':`Won’t work: ${c.bad} problems to fix`,`Ажиллахгүй: ${c.bad} асуудал засах`),'bad'];
+ if(c.warn)return[L(`Works. ${c.warn} thing${c.warn>1?'s':''} to check`,`Ажиллана. ${c.warn} зүйл шалгах`),'warn'];
+ return[c.pc.have<c.pc.need?L('Everything so far fits','Одоогоор бүгд таарч байна'):L('Everything fits','Бүгд таарч байна'),'ok']}
+function ring(c){const v=c.score==null?0:c.score;const col=c.score==null?'var(--line)':c.bad?'var(--red)':c.warn?'var(--warn)':'var(--ok)';const C=2*Math.PI*44;
+ return `<svg class="cring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="50" cy="50" r="44" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)"/><text x="50" y="52" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="currentColor">${c.score==null?'–':c.score+'%'}</text></svg>`}
+/* which slots take part in a problem: remove the slot and see whether the problem count drops */
+function badSlots(pt){const base=check(pt).filter(x=>x.lvl==='bad').length;if(!base)return new Set();const out=new Set();
+ SLOTS.map(x=>x[0]).concat(['storage']).forEach(k=>{const q=JSON.parse(JSON.stringify(pt));if(k==='storage'){if(!(q.storage||[]).length)return;q.storage=[]}else{if(!q[k])return;delete q[k]}if(check(q).filter(x=>x.lvl==='bad').length<base)out.add(k)});return out}
+/* product page: does this part fit the current build? */
+function fitLine(p){const bl=cur();const pt=bl.parts;const chosen=Object.entries(pt).filter(([k,v])=>k!==p.cat&&(Array.isArray(v)?v.length:v)).length;if(!chosen)return'';
+ const q=JSON.parse(JSON.stringify(pt));if(p.cat==='storage'){q.storage=(q.storage||[]).filter(x=>x!==p.id).concat(p.id)}else q[p.cat]=p.id;
+ const before=new Set(check(pt).filter(x=>x.lvl!=='ok'&&x.lvl!=='info').map(x=>x.en));const now=check(q).filter(x=>(x.lvl==='bad'||x.lvl==='warn')&&!before.has(x.en));
+ const b=now.filter(x=>x.lvl==='bad'),w=now.filter(x=>x.lvl==='warn');const nm=esc(bl.name);
+ if(b.length)return `<div class="fitl bad"><b>✕ ${L(`Does not fit your build “${nm}”`,`Таны “${nm}” угсралтад таарахгүй`)}</b><span>${esc(L(b[0].en,b[0].mn))}</span></div>`;
+ if(w.length)return `<div class="fitl warn"><b>! ${L(`Fits your build “${nm}”, with a note`,`Таны “${nm}” угсралтад таарна, анхааруулгатай`)}</b><span>${esc(L(w[0].en,w[0].mn))}</span></div>`;
+ return `<div class="fitl ok"><b>✓ ${L(`Fits your build “${nm}”`,`Таны “${nm}” угсралтад таарна`)}</b></div>`}
+
+/* ---- Hologram: a live outline of the PC that assembles as parts are picked ---- */
+let holoPrev={};
+function holo(pt){const c=byId[pt.cpu],b=byId[pt.board],r=byId[pt.ram],g=byId[pt.gpu],ps=byId[pt.psu],cs=byId[pt.case],co=byId[pt.cooler];const st=(pt.storage||[]).map(x=>byId[x]).filter(Boolean);
+ const bad=badSlots(pt);const key=k=>k==='storage'?(pt.storage||[]).join(','):(pt[k]||'');
+ const grp=(k,inner,title)=>{const fresh=key(k)&&holoPrev[k]!==key(k);return `<g class="hp${fresh?' in':''}${bad.has(k)?' bad':''}" data-k="${k}"><title>${esc(title||'')}</title>${inner}</g>`};
+ const small=cs&&!cs.s.ffs.includes('ATX');
+ const box=small?{x:95,y:95,w:240,h:290}:{x:30,y:24,w:360,h:412};
+ const ff=b?b.s.ff:'ATX';const bw=ff==='Mini-ITX'?160:220,bh=ff==='Mini-ITX'?160:ff==='Micro-ATX'?225:275;
+ const bx=small?box.x+18:box.x+32,by=small?box.y+18:box.y+28;
+ const cx=bx+(ff==='Mini-ITX'?60:95),cy=by+42;/* CPU socket top-left, 40×40 */
+ const P1='pathLength="1"';let o='';
+ /* case */
+ o+=cs?grp('case',`<rect ${P1} x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="14"/>${small?'':`<line ${P1} x1="${box.x}" y1="${box.y+box.h-92}" x2="${box.x+box.w}" y2="${box.y+box.h-92}"/>`}${(small?[box.y+70,box.y+150]:[box.y+70,box.y+150,box.y+230]).map(yy=>`<circle ${P1} cx="${box.x+box.w-28}" cy="${yy}" r="${small?20:24}"/><circle ${P1} cx="${box.x+box.w-28}" cy="${yy}" r="5"/>`).join('')}<line class="gl" x1="${box.x+24}" y1="${box.y+box.h-20}" x2="${box.x+box.w*.55}" y2="${box.y+20}"/>`,cs.brand+' '+cs.name)
+  :`<rect class="ghost" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="14"/>`;
+ /* motherboard */
+ o+=b?grp('board',`<rect ${P1} x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4"/><rect ${P1} x="${bx}" y="${by+8}" width="14" height="70"/>${[0,1,2].map(i=>`<path ${P1} d="M${bx+20} ${by+bh-18-i*10} h${bw*.35} l8 -6 h${bw*.3}"/>`).join('')}`,b.brand+' '+b.name)
+  :`<rect class="ghost" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4"/>`;
+ /* memory slots + sticks */
+ const dimm=b?b.s.dimm:4,rx0=cx+64;const fill=r?(r.s.kit>=dimm?[...Array(dimm).keys()]:dimm===4&&r.s.kit===2?[1,3]:[...Array(r.s.kit).keys()]):[];
+ o+=[...Array(dimm).keys()].map(i=>`<rect class="ghost" x="${rx0+i*12}" y="${by+22}" width="7" height="80" rx="2"/>`).join('');
+ if(r)o+=grp('ram',fill.map(i=>`<rect ${P1} x="${rx0+i*12}" y="${by+22}" width="7" height="80" rx="2"/><line ${P1} x1="${rx0+i*12+3.5}" y1="${by+30}" x2="${rx0+i*12+3.5}" y2="${by+94}"/>`).join(''),r.brand+' '+r.name);
+ /* CPU */
+ o+=c?grp('cpu',`<rect ${P1} x="${cx}" y="${cy}" width="40" height="40" rx="3"/><rect ${P1} x="${cx+9}" y="${cy+9}" width="22" height="22" rx="2"/>`,c.brand+' '+c.name):`<rect class="ghost" x="${cx}" y="${cy}" width="40" height="40" rx="3"/>`;
+ /* cooler */
+ if(co){if(co.s.kind==='aio'){const rw=Math.min(box.w-90,co.s.rad/360*250);const ry=box.y+8;
+   o+=grp('cooler',`<circle ${P1} cx="${cx+20}" cy="${cy+20}" r="17"/><circle ${P1} cx="${cx+20}" cy="${cy+20}" r="7"/><path ${P1} d="M${cx+30} ${cy+6} C ${cx+60} ${cy-30}, ${bx+60} ${ry+40}, ${bx+40} ${ry+20}"/><rect ${P1} x="${bx+16}" y="${ry}" width="${rw}" height="20" rx="3"/>${[...Array(Math.round(co.s.rad/120)).keys()].map(i=>`<circle ${P1} cx="${bx+16+rw/Math.round(co.s.rad/120)*(i+.5)}" cy="${ry+10}" r="8"/>`).join('')}`,co.brand+' '+co.name)}
+  else{const h=Math.max(22,Math.min(90,co.s.height*.5));o+=grp('cooler',`<rect ${P1} x="${cx-8}" y="${cy+20-h/2}" width="56" height="${h}" rx="4"/>${[...Array(Math.floor(h/7)).keys()].map(i=>`<line ${P1} x1="${cx-4}" y1="${cy+20-h/2+5+i*7}" x2="${cx+44}" y2="${cy+20-h/2+5+i*7}"/>`).join('')}${h>40?`<circle ${P1} cx="${cx+20}" cy="${cy+20}" r="${Math.min(22,h/2-4)}"/>`:''}`,co.brand+' '+co.name)}}
+ /* storage */
+ const m2=st.filter(x=>x.s.m2),sata=st.filter(x=>!x.s.m2);
+ if(st.length)o+=grp('storage',m2.map((d,i)=>{const yy=i===0?cy+60:by+bh-40-(i-1)*12;return `<rect ${P1} x="${cx-10}" y="${yy}" width="60" height="9" rx="2"/><line ${P1} x1="${cx}" y1="${yy+4.5}" x2="${cx+40}" y2="${yy+4.5}"/>`}).join('')+sata.map((d,i)=>small?'':`<rect ${P1} x="${box.x+box.w-120}" y="${box.y+box.h-80+i*24}" width="92" height="18" rx="3"/><circle ${P1} cx="${box.x+box.w-74}" cy="${box.y+box.h-71+i*24}" r="5"/>`).join(''),st.map(x=>x.brand+' '+x.name).join(', '));
+ /* graphics card */
+ if(g){const len=Math.min((g.s.len||285)*.95,box.w-(small?30:60));const gy=ff==='Mini-ITX'?by+bh-44:by+112;const fans=len>=270?3:2;
+  o+=grp('gpu',`<rect ${P1} x="${bx+6}" y="${gy}" width="${len}" height="38" rx="5"/><rect ${P1} x="${bx}" y="${gy+6}" width="8" height="26"/>${[...Array(fans).keys()].map(i=>`<circle ${P1} cx="${bx+6+len/fans*(i+.5)}" cy="${gy+19}" r="15"/><circle ${P1} cx="${bx+6+len/fans*(i+.5)}" cy="${gy+19}" r="4"/>`).join('')}<text x="${bx+14}" y="${gy+52}" class="hl">${esc(g.name.replace(/^GeForce |^Radeon /,''))}</text>`,g.brand+' '+g.name)}
+ /* power supply */
+ if(ps){const px=small?box.x+box.w-118:box.x+16,py=small?box.y+box.h-70:box.y+box.h-80,pw=small?100:130,ph=small?50:62;
+  o+=grp('psu',`<rect ${P1} x="${px}" y="${py}" width="${pw}" height="${ph}" rx="4"/><circle ${P1} cx="${px+pw/2}" cy="${py+ph/2}" r="${ph/2-7}"/><text x="${px+pw+8}" y="${py+ph/2+4}" class="hl">${ps.s.watt} W</text>`,ps.brand+' '+ps.name)}
+ const res=`<svg class="holo-svg" viewBox="0 0 420 460" role="img" aria-label="${esc(L('Preview of your PC','Таны PC-ийн дүрс'))}"><defs><filter id="hglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="holo-float" filter="url(#hglow)">${o}</g></svg>`;
+ holoPrev={};['cpu','board','ram','gpu','psu','case','cooler','storage'].forEach(k=>holoPrev[k]=key(k));return res}
+
+/* ---- The builder page ---- */
+function recBlock(){const rs=S.rec||{use:'game',bud:'mid'};const r=REC[rs.use][rs.bud];const pt=r.parts;
+ const row=k=>{const v=pt[k];if(!v||(Array.isArray(v)&&!v.length))return k==='gpu'?`<li><span>${t('pGpu')}</span><b class="mute">${L('Not needed (built-in graphics)','Хэрэггүй (суурилуулсан график)')}</b></li>`:'';return `<li><span>${t({cpu:'pCpu',board:'pBoard',ram:'pRam',gpu:'pGpu',storage:'pStorage',psu:'pPsu',case:'pCase',cooler:'pCooler'}[k])}</span><b>${[].concat(v).map(x=>esc(byId[x].brand+' '+byId[x].name)).join(' + ')}</b></li>`};
+ return `<div class="recw"><div class="rech"><h2>${L('What will you use it for?','Юунд ашиглах вэ?')}</h2><p class="mute">${L('Pick a use and a budget. We suggest a complete PC where every part fits.','Зориулалт, төсвөө сонгоход бүх эд анги нь таарсан бүтэн PC санал болгоно.')}</p></div>
+ <div class="recc"><div class="seg" role="group" aria-label="${L('Use','Зориулалт')}">${REC_USES.map(u=>`<button type="button" data-a="recu" data-v="${u.id}" class="${rs.use===u.id?'on':''}" aria-pressed="${rs.use===u.id}">${esc(L(u.en,u.mn))}</button>`).join('')}</div>
+ <div class="seg" role="group" aria-label="${L('Budget','Төсөв')}">${REC_BUDS.map(u=>`<button type="button" data-a="recb" data-v="${u.id}" class="${rs.bud===u.id?'on':''}" aria-pressed="${rs.bud===u.id}">${esc(L(u.en,u.mn))}</button>`).join('')}</div></div>
+ <div class="recr"><div><span class="kick">${L('Our suggestion','Бидний санал')}</span><h3>${esc(recName(rs.use,rs.bud))}</h3><ul class="recwhy">${r.why.map(w=>`<li>${esc(L(w[0],w[1]))}</li>`).join('')}</ul>
+ <div class="recbtn"><button class="btn pri" data-a="recload">${L('Open in the builder','Угсрагчид нээх')}</button>${(()=>{const q=JSON.parse(JSON.stringify(pt));if(!q.gpu)delete q.gpu;const R=check(q);const bd=R.some(x=>x.lvl==='bad'),wn=R.some(x=>x.lvl==='warn');return `<span class="chip ${bd?'bad':wn?'warn':'ok'}">${bd?L('Has a problem','Асуудалтай'):wn?L('Fits, with a note','Таарна, анхааруулгатай'):L('All parts compatible','Бүх эд анги таарна')}</span>`})()}</div></div>
+ <ul class="recl">${['cpu','gpu','ram','storage','board','psu','cooler','case'].map(row).join('')}</ul></div></div>`}
+function builder(){const b=cur(),pt=b.parts;const R=check(pt);const {load,rec}=power(pt);const ct=buildCost(pt);const c=compat(pt,R);const [vt,vc]=verdict(c);
+ const bs=badSlots(pt);const probs=R.filter(x=>x.lvl==='bad'||x.lvl==='warn'),rest=R.filter(x=>x.lvl==='ok'||x.lvl==='info');
+ const opt=(cat,sel)=>`<option value="">${L('Choose…','Сонгох…')}</option>`+prods(cat).map(x=>`<option value="${x.id}" ${sel===x.id?'selected':''}>${esc(x.brand+' '+x.name)}${hint(cat,x,pt)}</option>`).join('');
+ const info=(p)=>{const d=decode(p);return `<div class="pexp"><p class="gf">${esc(goodFor(p))}</p>${d.length?`<details><summary>${L('What does the name mean?','Нэр нь юу гэсэн үг вэ?')}</summary><ul>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}</div>`};
+ const slot=(k,l)=>{const p=byId[pt[k]];return `<div class="pslot${bs.has(k)?' isbad':''}"><div class="psh"><label for="s-${k}">${t(l)}</label><span class="mute">${esc(L(SLOT_INFO[k][0],SLOT_INFO[k][1]))}</span></div><select id="s-${k}" data-slot="${k}">${opt(k,pt[k])}</select>${p?info(p):''}</div>`};
+ const drives=(pt.storage||[]);
+ const stSlot=`<div class="pslot${bs.has('storage')?' isbad':''}"><div class="psh"><label>${t('pStorage')}</label><span class="mute">${esc(L(SLOT_INFO.storage[0],SLOT_INFO.storage[1]))}</span></div>${drives.map((s,i)=>`<div class="drv"><select data-drive="${i}" aria-label="${t('pStorage')} ${i+1}">${prods('storage').map(x=>`<option value="${x.id}" ${s===x.id?'selected':''}>${esc(x.brand+' '+x.name)}</option>`).join('')}</select><button class="btn sm ic" data-a="drm" data-i="${i}" aria-label="${t('remove')}">✕</button></div>${byId[s]?info(byId[s]):''}`).join('')}<button class="btn sm" data-a="dadd">+ ${L(drives.length?'Add another drive':'Add a drive','Диск нэмэх')}</button></div>`;
+ return `<section class="wrap band pcb"><h1>${t('builderT')}</h1><p class="mute lead2">${L('Pick parts and watch your PC come together. We check that everything fits as you go.','Эд ангиа сонгоход PC тань угсрагдана. Бүх зүйл таарч буйг тэр даруй шалгана.')}</p>
+ ${recBlock()}
+ <div class="pcg"><div class="pcl"><div class="v3box" id="holo"><div class="v3d" id="v3d"></div>${bs.size?`<span class="v3tag">${L('Red = does not fit','Улаан = таарахгүй')}</span>`:''}</div>
+ <div class="cbox"><div class="cscore">${ring(c)}<div><span class="mute">${L('Compatibility','Таарамж')}</span><b class="v ${vc}">${esc(vt)}</b><span class="mute small">${L(`${c.pc.have} of ${c.pc.need} parts chosen`,`${c.pc.need}-с ${c.pc.have} эд анги сонгосон`)}</span></div></div>
+ ${probs.length?`<div class="rows">${probs.map(x=>`<div class="alert ${x.lvl}"><div>${esc(L(x.en,x.mn))}</div></div>`).join('')}</div>`:''}
+ ${rest.length?`<details class="allc"><summary>${L(`See all checks (${R.length})`,`Бүх шалгалт (${R.length})`)}</summary>${checksHtml(rest)}</details>`:''}
+ <dl class="pcsum"><dt>${L('Power needed','Хэрэгтэй тэжээл')}</dt><dd class="num">~${load} W · ${L('get','зөвлөх')} ${rec} W+</dd><dt>${L('Reference total','Лавлах нийт')}</dt><dd class="num">${usd(ct.s)}${ct.m?` <span class="mute">+ ${ct.m} ${L('without a listed price','үнэ тодорхойгүй')}</span>`:''}</dd><dt>${L('Price in ₮','₮ үнэ')}</dt><dd>${t('stPending')}</dd></dl>
+ <div class="pcact"><button class="btn pri" data-a="badd">${t('add')}</button></div></div></div>
+ <div class="pcr"><div class="bman"><select id="b-sel" aria-label="${t('builds')}">${S.builds.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn sm" data-a="bnew">+ ${L('New','Шинэ')}</button><button class="btn sm" data-a="bren">${t('rename')}</button><button class="btn sm" data-a="bdel" ${S.builds.length<2?'disabled':''}>${t('del')}</button></div>
+ ${SLOTS.slice(0,4).map(([k,l])=>slot(k,l)).join('')}${stSlot}${SLOTS.slice(4).map(([k,l])=>slot(k,l)).join('')}
+ ${S.builds.length>1?`<details class="allc" style="margin-top:18px"><summary>${t('cmpBuilds')}</summary>${cmpBuilds()}</details>`:''}</div></div></section>`}
+
+/* product page: the part in plain words */
+function plainBlock(p){const d=decode(p);return `<div class="plain"><b>${L('In plain words','Энгийнээр')}</b><p>${esc(goodFor(p))}</p>${d.length?`<details><summary>${L('What does the name mean?','Нэр нь юу гэсэн үг вэ?')}</summary><ul>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}</div>`}
+/* ================= 3D PC preview (three.js r170 + addons from jsDelivr, loaded only on the builder page) =================
+   Units: 1 = 1 cm. x: back (-) to front (+) of the case, y: up, z: toward the glass side panel (+).
+   Generic parts shaped from catalog specs (GPU length and thickness, cooler height, radiator size, board size...). */
+let V3=null,V3load=null;
+function mount3D(){const host=$('#v3d');if(!host)return;
+ if(V3){host.replaceChildren(V3.el);V3.update(cur().parts,badSlots(cur().parts));return}
+ host.innerHTML=`<div class="v3msg">${L('Loading 3D preview…','3D харагдац ачаалж байна…')}</div>`;
+ if(!V3load){let ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+  V3load=!ok?Promise.reject(new Error('no webgl2')):import('three').then(async T=>{const A={};const opt=async(k,p)=>{try{A[k]=await import(p)}catch(e){}};
+   await Promise.all([opt('RB','three/addons/geometries/RoundedBoxGeometry.js'),opt('RE','three/addons/environments/RoomEnvironment.js'),opt('RA','three/addons/lights/RectAreaLightUniformsLib.js'),opt('EC','three/addons/postprocessing/EffectComposer.js'),opt('RP','three/addons/postprocessing/RenderPass.js'),opt('GT','three/addons/postprocessing/GTAOPass.js'),opt('OP','three/addons/postprocessing/OutputPass.js')]);
+   V3=makeViewer(T,A);return V3})}
+ V3load.then(v=>{const h=$('#v3d');if(!h)return;h.replaceChildren(v.el);v.update(cur().parts,badSlots(cur().parts))}).catch(()=>{const h=$('#v3d');if(h)h.innerHTML=`<div class="v3fb">${holo(cur().parts)}<p class="v3msg">${L('Your browser cannot show the 3D preview, so this is a simple outline.','Таны хөтөч 3D харагдац харуулж чадахгүй тул энгийн зураг харуулав.')}</p></div>`})}
+
+function makeViewer(T,A){
+ const el=document.createElement('div');el.className='v3wrap';
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+ const mobile=matchMedia('(max-width: 760px)').matches;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.75:1.5));renderer.outputColorSpace=T.SRGBColorSpace;
+ renderer.toneMapping=T.AgXToneMapping||T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ el.appendChild(renderer.domElement);const hint=document.createElement('div');hint.className='v3hint';el.appendChild(hint);
+ const scene=new T.Scene();
+ if(A.RE){const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(new A.RE.RoomEnvironment(),.03).texture;scene.environmentIntensity=.3}
+ /* soft studio lighting: large overhead softbox + low front fill, one shadow-casting key, warm accent inside */
+ if(A.RA){A.RA.RectAreaLightUniformsLib.init();const sb=new T.RectAreaLight(0xfff6ec,5.5,70,46);sb.position.set(4,95,8);sb.lookAt(0,0,0);scene.add(sb);const sf=new T.RectAreaLight(0xeef2f7,1.6,50,34);sf.position.set(30,40,85);sf.lookAt(0,22,0);scene.add(sf)}
+ const hemi=new T.HemisphereLight(0xffffff,0x202124,.22);scene.add(hemi);
+ const key=new T.DirectionalLight(0xfff8f0,1.5);key.position.set(10,120,34);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:40,far:200});key.shadow.bias=-.00025;key.shadow.normalBias=.02;key.shadow.radius=7;scene.add(key);
+ const rim=new T.DirectionalLight(0xdfe6f0,.55);rim.position.set(-60,40,-40);scene.add(rim);
+ const warm=new T.PointLight(0xffbf86,30,38,1.5);scene.add(warm);
+ const ground=new T.Mesh(new T.PlaneGeometry(300,300),new T.ShadowMaterial({opacity:.5}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ scene.traverse(o=>{if(o.isLight)o.layers.enableAll()});
+ const camera=new T.PerspectiveCamera(27,1,1,600);/* ~50 mm lens */camera.layers.enableAll();
+ const root=new T.Group();scene.add(root);
+ let composer=null,gtao=null;
+ if(!mobile&&!/noao/.test(location.search)&&A.EC&&A.RP&&A.GT&&A.OP){try{composer=new A.EC.EffectComposer(renderer);composer.addPass(new A.RP.RenderPass(scene,camera));gtao=new A.GT.GTAOPass(scene,camera,800,800);gtao.updateGtaoMaterial({radius:2.4,distanceExponent:1.4,thickness:1.2,scale:1,samples:16});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});gtao.blendIntensity=.9;composer.addPass(gtao);composer.addPass(new A.OP.OutputPass())}catch(e){composer=null}}
+
+ /* ---------- textures ---------- */
+ const canvasTex=(w,h,draw,srgb=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+ const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+ const meshTex=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#3a3c40';x.fillRect(0,0,w,h);x.fillStyle='#050505';for(let j=0;j<16;j++)for(let i=0;i<17;i++){x.beginPath();x.arc(i*16+(j%2?8:0),j*16+8,5.6,0,7);x.fill()}});
+ const meshBump=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#000';for(let j=0;j<16;j++)for(let i=0;i<17;i++){x.beginPath();x.arc(i*16+(j%2?8:0),j*16+8,5.6,0,7);x.fill()}},false);
+ const brushTex=canvasTex(512,512,(x,w,h)=>{x.fillStyle='#8a8c90';x.fillRect(0,0,w,h);for(let i=0;i<1800;i++){const y=rnd()*h,v=118+rnd()*55|0;x.strokeStyle=`rgba(${v},${v},${v+3},${.06+rnd()*.12})`;x.lineWidth=rnd()*1.1+.2;x.beginPath();x.moveTo(0,y);x.lineTo(w,y+rnd()*2-1);x.stroke()}});
+ const pcbTex=canvasTex(1024,1024,(x,w,h)=>{x.fillStyle='#15171a';x.fillRect(0,0,w,h);x.strokeStyle='rgba(140,150,160,.13)';x.lineWidth=1.4;for(let i=0;i<260;i++){x.beginPath();let px=rnd()*w,py=rnd()*h;x.moveTo(px,py);for(let k=0;k<4;k++){if(rnd()<.5)px+=(rnd()-.5)*220;else py+=(rnd()-.5)*220;x.lineTo(px,py)}x.stroke()}
+  x.fillStyle='rgba(200,205,210,.22)';for(let i=0;i<120;i++){x.fillRect(rnd()*w,rnd()*h,6+rnd()*18,3)}x.strokeStyle='rgba(210,214,220,.2)';x.lineWidth=2;for(let i=0;i<14;i++){x.strokeRect(rnd()*w,rnd()*h,30+rnd()*90,20+rnd()*60)}});
+ const ventTex=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#1c1d20';x.fillRect(0,0,w,h);x.fillStyle='#060606';for(let j=0;j<8;j++)for(let i=0;i<4;i++)x.fillRect(i*64+10,j*32+10,44,9)});
+ const finLines=canvasTex(256,64,(x,w,h)=>{x.fillStyle='#2a2c30';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=4){x.fillStyle=i%8?'#4a4d52':'#15161a';x.fillRect(i,0,2,h)}});
+ const braidTex=canvasTex(64,64,(x,w,h)=>{x.fillStyle='#0c0d0e';x.fillRect(0,0,w,h);for(let i=-64;i<128;i+=8){x.strokeStyle='#34363b';x.lineWidth=3;x.beginPath();x.moveTo(i,0);x.lineTo(i+64,64);x.stroke();x.strokeStyle='#1d1e21';x.beginPath();x.moveTo(i+64,0);x.lineTo(i,64);x.stroke()}});
+ const contactTex=canvasTex(256,256,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(0,0,0,.8)');g.addColorStop(.5,'rgba(0,0,0,.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+ const contact=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:contactTex,transparent:true,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.position.y=.02;scene.add(contact);
+ const labelTex=(txt,bg='#1a1b1e',fg='#c9ccd1')=>canvasTex(512,64,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.font='600 28px system-ui,Segoe UI,Arial';x.textBaseline='middle';x.fillText(txt,16,h/2+1)});
+
+ /* ---------- materials ---------- */
+ const M={
+  paint:c=>new T.MeshStandardMaterial({color:c,metalness:.3,roughness:.72}),
+  gun:c=>new T.MeshStandardMaterial({color:c,metalness:.75,roughness:.42}),
+  brushed:c=>new T.MeshStandardMaterial({color:c,map:brushTex,metalness:.88,roughness:.34}),
+  metal:c=>new T.MeshStandardMaterial({color:c,metalness:1,roughness:.24}),
+  plastic:c=>new T.MeshStandardMaterial({color:c,metalness:0,roughness:.55}),
+  rubber:c=>new T.MeshStandardMaterial({color:c,metalness:0,roughness:.92}),
+  braid:()=>{const t=braidTex.clone();t.needsUpdate=true;t.repeat.set(40,2);return new T.MeshStandardMaterial({map:t,roughness:.85,metalness:.05})},
+  glass:()=>new T.MeshPhysicalMaterial({color:0xdfe6ec,metalness:0,roughness:.02,transparent:true,opacity:.1,envMapIntensity:1.6,clearcoat:1,clearcoatRoughness:.02,side:T.DoubleSide,depthWrite:false})};
+ /* ---------- geometry helpers ---------- */
+ const gcache=new Map();
+ const rgeo=(w,h,d,r)=>{const k=[w,h,d,r].map(v=>v.toFixed(2)).join();if(!gcache.has(k))gcache.set(k,A.RB&&r>0?new A.RB.RoundedBoxGeometry(w,h,d,2,r):new T.BoxGeometry(w,h,d));return gcache.get(k)};
+ const rbox=(w,h,d,m,x,y,z,par,r)=>{r=r==null?Math.min(.45,Math.min(w,h,d)*.22):r;const o=new T.Mesh(rgeo(w,h,d,Math.max(0,Math.min(r,Math.min(w,h,d)/2-.001))),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o};
+ const cyl=(r,h,m,par,seg=32,x=0,y=0,z=0,axis='y')=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,seg),m);if(axis==='x')o.rotation.z=Math.PI/2;if(axis==='z')o.rotation.x=Math.PI/2;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o};
+ const tube=(pts,r,m,par)=>{const c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)),false,'catmullrom',.2);const o=new T.Mesh(new T.TubeGeometry(c,Math.max(24,pts.length*16),r,10,false),m);o.castShadow=true;o.receiveShadow=true;par.add(o);return o};
+ /* individually sleeved cable bundle: n parallel strands offset along `side` */
+ const bundle=(pts,n,side,m,par,r=.23)=>{const s=new T.Vector3(...side).normalize();for(let i=0;i<n;i++){const o=(i-(n-1)/2)*r*2.05;tube(pts.map(p=>[p[0]+s.x*o,p[1]+s.y*o,p[2]+s.z*o]),r,m,par)}};
+ const bladeGeo=(()=>{const m=new Map();return s=>{if(m.has(s))return m.get(s);const sh=new T.Shape();const r0=s*.16,r1=s*.46;sh.moveTo(r0,-s*.05);sh.quadraticCurveTo(s*.32,-s*.13,r1,-s*.03);sh.quadraticCurveTo(r1+.2,s*.09,r1-s*.03,s*.13);sh.quadraticCurveTo(s*.3,s*.08,r0,s*.08);sh.lineTo(r0,-s*.05);const g=new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false,curveSegments:10});m.set(s,g);return g}})();
+ const fans=[];
+ function fan(s,frameMat,bladeMat,par,hubMat){const g=new T.Group();const fr=new T.Shape();const q=s/2,rr=s*.08;fr.moveTo(-q+rr,-q);fr.lineTo(q-rr,-q);fr.quadraticCurveTo(q,-q,q,-q+rr);fr.lineTo(q,q-rr);fr.quadraticCurveTo(q,q,q-rr,q);fr.lineTo(-q+rr,q);fr.quadraticCurveTo(-q,q,-q,q-rr);fr.lineTo(-q,-q+rr);fr.quadraticCurveTo(-q,-q,-q+rr,-q);
+  const hole=new T.Path();hole.absarc(0,0,s*.475,0,Math.PI*2,true);fr.holes.push(hole);
+  const f=new T.Mesh(new T.ExtrudeGeometry(fr,{depth:2.3,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:2,curveSegments:36}),frameMat);f.position.z=-1.15;f.castShadow=true;f.receiveShadow=true;g.add(f);
+  const bl=new T.Group();cyl(s*.15,1.6,hubMat||bladeMat,bl,32,0,0,0,'z');
+  for(let i=0;i<9;i++){const h=new T.Group();h.rotation.z=i/9*Math.PI*2;const b=new T.Mesh(bladeGeo(s),bladeMat);b.rotation.y=-.42;b.castShadow=true;h.add(b);bl.add(h)}
+  g.add(bl);g.userData.blades=bl;par.add(g);fans.push(g);return g}
+
+ /* ---------- layout from case + board ---------- */
+ let LY={};
+ function layout(pt){const cs=byId[pt.case],b=byId[pt.board];const small=cs&&!cs.s.ffs.includes('ATX');
+  const C=small?{D:37.6,H:29.2,W:18.5}:cs&&cs.id==='o11-dynamic-evo'?{D:46.5,H:46,W:28.5}:{D:45,H:47,W:23};
+  const ff=b?b.s.ff:(small?'Mini-ITX':'ATX');const bw=ff==='Mini-ITX'?17:24.4,bh=ff==='Mini-ITX'?17:ff==='Micro-ATX'?24.4:30.5;
+  const bz=-C.W/2+2.3,bx=-C.D/2+3+bw/2,by=C.H/2-(small?3:3.4)-bh/2;
+  const sock={x:bx-bw/2+(ff==='Mini-ITX'?6.5:10),y:by+bh/2-(ff==='Mini-ITX'?6:9.5)};
+  const pcieY=ff==='Mini-ITX'?by-bh/2+3.5:sock.y-9.2;
+  return {C,small,ff,bw,bh,bx,by,bz,sock,pcieY,shroud:small?0:9.2}}
+
+ const B={};
+ B.case=(p,l)=>{const g=new T.Group();const {D,H,W}=l.C;const white=/white/i.test(p.name);const col=white?0xe6e7e9:0x141517;
+  const paint=M.paint(col),trim=M.brushed(white?0xcfd1d4:0x4a4d52),tray=M.brushed(white?0xd6d8db:0x1f2124);
+  rbox(D,.7,W,paint,0,H/2-.35,0,g,.3).castShadow=false;rbox(D,.9,W,paint,0,-H/2+.45,0,g,.3);rbox(.7,H,W,paint,-D/2+.35,0,0,g,.3).castShadow=false;rbox(D-.4,H-.6,.5,tray,0,0,-W/2-.05,g,.1);
+  const fm=new T.MeshStandardMaterial({map:meshTex,bumpMap:meshBump,bumpScale:2,metalness:.5,roughness:.55});meshTex.repeat.set(W/4,H/4);meshBump.repeat.set(W/4,H/4);rbox(1.8,H,W,fm,D/2-.9,0,0,g,.35).castShadow=false;
+  /* frame around the glass */
+  [[H/2-.25],[-H/2+.25]].forEach(([y])=>rbox(D,.45,.6,trim,0,y,W/2-.3,g,.15));[[-D/2+.25],[D/2-.25]].forEach(([x])=>rbox(.45,H,.6,trim,x,0,W/2-.3,g,.15));
+  const gl=new T.Mesh(new T.PlaneGeometry(D-.9,H-.9),M.glass());gl.position.set(0,0,W/2-.02);gl.layers.set(1);g.add(gl);
+  /* feet */
+  [[-D/2+3,-W/2+2.5],[-D/2+3,W/2-2.5],[D/2-3,-W/2+2.5],[D/2-3,W/2-2.5]].forEach(([x,z])=>cyl(1.4,.9,M.rubber(0x0b0b0c),g,24,x,-H/2-.45,z));
+  /* rear slot covers + I/O opening */
+  if(!l.small){for(let i=0;i<7;i++)rbox(.2,1.6,10.5,M.gun(0x26282c),-D/2+.75,l.pcieY+.5-i*2.03,l.bz+6.3,g,.05);rbox(.25,16,4.6,M.paint(0x08090a),-D/2+.75,l.by+l.bh/2-8,l.bz+2.3,g,.05)}
+  /* PSU shroud with vents and a window */
+  if(l.shroud){const s=l.shroud;const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(D-2.4,0);sh.lineTo(D-2.4,s);sh.lineTo(0,s);const hl=new T.Path();hl.moveTo(2.2,1.6);hl.lineTo(17,1.6);hl.lineTo(17,s-1.6);hl.lineTo(2.2,s-1.6);hl.lineTo(2.2,1.6);sh.holes.push(hl);
+   const side=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.35,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:1}),paint);side.position.set(-D/2+.7,-H/2+.9,W/2-1.3);side.castShadow=side.receiveShadow=true;g.add(side);
+   const vt=new T.MeshStandardMaterial({map:ventTex,metalness:.3,roughness:.7});ventTex.repeat.set(3,1);rbox(D-2.4,.35,W-1.8,M.paint(white?0xdfe0e2:0x0f1012),-.5,-H/2+.9+s,-.25,g,.1);rbox(10,.02,W-4,vt,D/2-9,-H/2+.9+s+.19,-.25,g,0)}
+  /* intake fans behind the front mesh, exhaust at the back */
+  const fmat=M.plastic(0x121314),bmat=M.plastic(0x1b1c1e),hm=M.plastic(0x2a2b2e);const n=l.small?2:3;for(let i=0;i<n;i++){const f=fan(12,fmat,bmat,g,hm);f.rotation.y=Math.PI/2;f.position.set(D/2-3.1,H/2-(l.small?8:8.5)-i*12.6,0)}
+  if(!l.small){const f=fan(12,fmat,bmat,g,hm);f.rotation.y=-Math.PI/2;f.position.set(-D/2+2,H/2-9,l.bz+9.5)}
+  /* hidden warm accent strip under the top lip */
+  rbox(D-8,.14,.22,new T.MeshStandardMaterial({color:0x1a1410,emissive:0xffb070,emissiveIntensity:.16,roughness:.6}),0,H/2-.8,W/2-3.2,g,0);
+  return g};
+ B.board=(p,l)=>{const g=new T.Group();const pcb=new T.MeshStandardMaterial({map:pcbTex,roughness:.62,metalness:.15});pcbTex.repeat.set(l.bw/30,l.bh/30);
+  rbox(l.bw,l.bh,.18,pcb,l.bx,l.by,l.bz,g,.05);const z=l.bz+.09;const hs=M.gun(0x3c4047),hs2=M.brushed(0x5a5e66),dk=M.plastic(0x141517),al=M.metal(0xa9afb7),cap=M.metal(0x2b2c30);const mini=l.ff==='Mini-ITX';
+  /* rear I/O cover (brushed) and VRM heatsinks with fins */
+  rbox(3.4,mini?9:15.5,3,hs2,l.bx-l.bw/2+1.7,l.by+l.bh/2-(mini?4.5:7.8),z+1.5,g,.5);
+  const vf=new T.MeshStandardMaterial({map:finLines,metalness:.7,roughness:.4});
+  rbox(mini?6:9.5,1.9,2,hs,l.sock.x+1.6,l.sock.y+5.8,z+1,g,.35);rbox(mini?6:9.5,1.9,.02,vf,l.sock.x+1.6,l.sock.y+5.8,z+2.02,g,0);
+  rbox(1.9,mini?6:7.5,2,hs,l.sock.x-5.3,l.sock.y-.6,z+1,g,.35);
+  for(let i=0;i<(mini?4:7);i++)cyl(.32,.8,cap,g,16,l.sock.x-3.6,l.sock.y+3.2-i*1.05,z+.4,'z');
+  /* socket + retention frame */
+  rbox(6,6,.3,dk,l.sock.x,l.sock.y,z+.15,g,.1);rbox(6.2,1,.35,al,l.sock.x,l.sock.y+3.1,z+.2,g,.08);rbox(6.2,1,.35,al,l.sock.x,l.sock.y-3.1,z+.2,g,.08);
+  /* memory slots with latches */
+  for(let i=0;i<p.s.dimm;i++){const x=l.sock.x+6.6+i*.95;rbox(.55,13.3,.75,dk,x,l.sock.y-1.2,z+.38,g,.08);rbox(.6,.9,1,M.plastic(0x2a2b2e),x,l.sock.y-1.2+7,z+.5,g,.1);rbox(.6,.9,1,M.plastic(0x2a2b2e),x,l.sock.y-1.2-7,z+.5,g,.1)}
+  /* PCIe x16 (steel-armoured) and more slots */
+  rbox(8.9,.75,.85,al,l.bx-l.bw/2+4.5+4.45,l.pcieY,z+.43,g,.1);if(!mini){rbox(8.9,.6,.6,dk,l.bx-l.bw/2+8.9,l.pcieY-6,z+.3,g,.08);rbox(4,.6,.6,dk,l.bx-l.bw/2+6,l.pcieY-9.2,z+.3,g,.08)}
+  /* M.2 + chipset heatsinks, audio cover */
+  if(!mini){rbox(11,2.5,.55,hs2,l.sock.x+1,l.pcieY-3,z+.28,g,.2);rbox(9,2.5,.55,hs2,l.sock.x+2,l.pcieY-7.6,z+.28,g,.2);rbox(3,9,.9,hs,l.bx-l.bw/2+2.2,l.by-l.bh/2+6,z+.45,g,.3)}
+  rbox(5.2,5.2,1.1,hs2,l.bx+l.bw/2-5,l.by-l.bh/2+(mini?3:5.2),z+.55,g,.35);
+  /* power connectors + screws */
+  rbox(.9,5.4,1.3,dk,l.bx+l.bw/2-.8,l.sock.y-3,z+.65,g,.1);rbox(2.4,.9,1.1,dk,l.bx-l.bw/2+4.2,l.by+l.bh/2-.8,z+.55,g,.1);
+  [[-1,1],[1,1],[-1,-1],[1,-1],[0,1],[0,-1]].slice(0,mini?4:6).forEach(([a,b2])=>cyl(.32,.25,M.metal(0xc8ccd2),g,16,l.bx+a*(l.bw/2-.7),l.by+b2*(l.bh/2-.7),z+.14,'z'));
+  return g};
+ B.cpu=(p,l)=>{const g=new T.Group();rbox(4.2,4.2,.42,M.metal(0xc9ccd1),l.sock.x,l.sock.y,l.bz+.55,g,.25);return g};
+ B.cooler=(p,l)=>{const g=new T.Group();const z0=l.bz+.8;const cu=M.metal(0xb4713f),nick=M.metal(0xd3d6db),fin=new T.MeshStandardMaterial({color:0x8c9299,metalness:.9,roughness:.36});
+  const noctua=/Noctua/.test(p.brand);const fmat=M.plastic(noctua?0x5d3f32:0x121314),bmat=M.plastic(noctua?0xcaa686:0x1b1c1e);
+  if(p.s.kind==='aio'){cyl(3.7,3.1,M.plastic(0x141516),g,48,l.sock.x,l.sock.y,z0+1.55,'z');cyl(3.45,.35,M.brushed(0x55585e),g,48,l.sock.x,l.sock.y,z0+3.25,'z');
+   const rl=p.s.rad/10+4,rx=l.C.D/2-4.6-rl/2,ry=l.C.H/2-1.4-1.4,rz=-1;const rad=M.paint(0x17181a);rbox(rl-3.6,2.7,12,new T.MeshStandardMaterial({map:finLines,metalness:.6,roughness:.5}),rx,ry,rz,g,.1);rbox(1.8,3.2,12.4,rad,rx-rl/2+.9,ry,rz,g,.3);rbox(1.8,3.2,12.4,rad,rx+rl/2-.9,ry,rz,g,.3);
+   const n=Math.round(p.s.rad/120);for(let i=0;i<n;i++){const f=fan(12,fmat,bmat,g);f.rotation.x=Math.PI/2;f.position.set(rx-rl/2+1.8+6+i*12,ry-2.6,rz)}
+   const bm=M.braid();[-1.3,1.3].forEach(o=>{tube([[l.sock.x+o,l.sock.y+2.6,z0+2],[l.sock.x+o+.5,l.sock.y+7,z0+4.5],[rx-rl/2+5+o,ry-3,z0+6.5],[rx-rl/2+1.2,ry+.4+o*.4,rz+4.5]],.55,bm,g);cyl(.75,1,M.metal(0x2c2e32),g,20,l.sock.x+o,l.sock.y+2.6,z0+1.9,'y')});
+   return g}
+  const H=p.s.height;if(H<60){rbox(9.5,9.5,H/10-1.5,fin,l.sock.x,l.sock.y,z0+(H/10-1.5)/2,g,.15);const f=fan(9.2,fmat,bmat,g);f.position.set(l.sock.x,l.sock.y,z0+H/10-.4);return g}
+  const h=H/10;const towers=/D15/.test(p.name)?2:1;const depth=towers===2?5:5.2,gap=towers===2?7:0;
+  rbox(4,4,.7,cu,l.sock.x,l.sock.y,z0+.35,g,.15);
+  const xs=towers===2?[l.sock.x-(depth+gap)/2,l.sock.x+(depth+gap)/2]:[l.sock.x];
+  xs.forEach(cx=>{const cnt=Math.floor((h-3.2)/.19);const fins=new T.InstancedMesh(rgeo(depth,12.2,.05,0),fin,cnt);const mm=new T.Matrix4();for(let i=0;i<cnt;i++){mm.makeTranslation(cx,l.sock.y,z0+2.9+i*.19);fins.setMatrixAt(i,mm)}fins.castShadow=fins.receiveShadow=true;g.add(fins);
+   rbox(depth+.25,12.5,.45,M.paint(0x121314),cx,l.sock.y,z0+h-.2,g,.2);
+   const np=towers===2?3:4;for(let k=0;k<np;k++){const yy=l.sock.y-4.6+k*(9.2/(np-1));cyl(.31,h-1.4,nick,g,16,cx,yy,z0+(h-1.4)/2+.7,'z')}});
+  const fz=z0+Math.max(6.5,h-6.4);const f=fan(12,fmat,bmat,g);f.rotation.y=Math.PI/2;f.position.set(towers===2?l.sock.x:l.sock.x+depth/2+1.3,l.sock.y,fz);
+  if(towers===2){const f2=fan(12,fmat,bmat,g);f2.rotation.y=Math.PI/2;f2.position.set(xs[1]+depth/2+1.3,l.sock.y,fz)}
+  return g};
+ B.ram=(p,l,pt)=>{const g=new T.Group();const b=byId[pt.board];const dimm=b?b.s.dimm:4;const fill=p.s.kit>=dimm?[...Array(dimm).keys()]:dimm===4&&p.s.kit===2?[1,3]:[...Array(p.s.kit).keys()];
+  const rgb=/RGB/.test(p.name);const silver=/Trident/.test(p.name);const hs=silver?M.brushed(0xb7bcc2):M.gun(0x17181b),hs2=M.paint(silver?0x1c1d20:0x232428);const h=rgb?4.2:/LPX/.test(p.name)?3.2:3.8;
+  fill.forEach(i=>{const x=l.sock.x+6.6+i*.95;rbox(.72,13.4,h,hs,x,l.sock.y-1.2,l.bz+.75+h/2,g,.12);rbox(.76,6,h*.45,hs2,x,l.sock.y-1.2,l.bz+.75+h*.62,g,.1);
+   if(rgb)rbox(.56,13,.4,new T.MeshStandardMaterial({color:0xd7dadd,roughness:.9,metalness:0}),x,l.sock.y-1.2,l.bz+.75+h+.2,g,.15)});
+  return g};
+ B.gpu=(p,l)=>{const g=new T.Group();const len=(p.s.len||285)/10;const slots=p.s.slots||2.5;const th=slots*2;const hgt=p.s.tbp>=300?14:12.6;
+  const amd=p.brand==='AMD',intel=p.brand==='Intel';const shroudM=M.gun(intel?0x2a2c30:amd?0x1d1e21:0x2e3035),bp=M.brushed(amd?0x3a3c40:0x4a4d53),finM=new T.MeshStandardMaterial({color:0x8e949b,metalness:.9,roughness:.34});
+  const x0=l.bx-l.bw/2+.8,z0=l.bz+.5;const cy=l.pcieY-.25-th/2;const cx=x0+len/2,cz=z0+hgt/2;
+  /* shroud (lower) with chamfered profile */
+  const sh=th*.42;const prof=new T.Shape();const hw=hgt/2;prof.moveTo(-hw+.6,0);prof.lineTo(hw-.6,0);prof.lineTo(hw,.6);prof.lineTo(hw,sh);prof.lineTo(-hw,sh);prof.lineTo(-hw,.6);prof.lineTo(-hw+.6,0);
+  const shr=new T.Mesh(new T.ExtrudeGeometry(prof,{depth:len,bevelEnabled:true,bevelSize:.15,bevelThickness:.15,bevelSegments:2}),shroudM);shr.rotation.y=Math.PI/2;shr.position.set(x0,cy-th/2,cz);shr.castShadow=shr.receiveShadow=true;g.add(shr);
+  /* exposed fins + heat pipes, end caps, backplate */
+  const fh=th-sh-.45;const n=Math.floor((len-1.8)/.2);const fins=new T.InstancedMesh(rgeo(.05,fh,hgt-.9,0),finM,n);const mm=new T.Matrix4();for(let i=0;i<n;i++){mm.makeTranslation(x0+.9+i*.2,cy-th/2+sh+fh/2,cz);fins.setMatrixAt(i,mm)}fins.castShadow=fins.receiveShadow=true;g.add(fins);
+  rbox(.6,fh,hgt,shroudM,x0+.3,cy-th/2+sh+fh/2,cz,g,.2);rbox(.6,fh,hgt,shroudM,x0+len-.3,cy-th/2+sh+fh/2,cz,g,.2);
+  for(let k=0;k<4;k++)cyl(.3,len-1.4,M.metal(0xb4713f),g,14,cx,cy-th/2+sh+.45,z0+2+k*(hgt-4)/3,'x');
+  rbox(len,.3,hgt,bp,cx,cy+th/2-.15,cz,g,.12);
+  /* bracket with display outputs */
+  rbox(.12,th+.5,hgt+.9,M.metal(0xb9bdc3),x0-.12,cy,cz,g,.04);for(let i=0;i<4;i++)rbox(.2,.8,1.6,M.plastic(0x0b0b0c),x0-.2,cy-th/2+1.2+i*((th-1.6)/3),cz-3+i*.2,g,.05);
+  /* fans underneath */
+  const nf=len>=27?3:2;const fs=Math.min(9.6,(len-2)/nf-.4);const fmat=M.plastic(0x101113),bmat=M.plastic(0x18191b);
+  for(let i=0;i<nf;i++){const f=fan(fs,fmat,bmat,g);f.rotation.x=Math.PI/2;f.position.set(x0+1+(len-2)/nf*(i+.5),cy-th/2+.15,cz);f.scale.z=.5}
+  /* small printed model name on the shroud edge, no glow */
+  const lw=Math.min(12,len*.42);const lab=new T.Mesh(new T.PlaneGeometry(lw,lw/8),new T.MeshStandardMaterial({map:labelTex(p.name.replace(/^GeForce |^Radeon /,'').toUpperCase(),intel?'#2a2c30':amd?'#1d1e21':'#2e3035','#aeb3b9'),roughness:.55,metalness:.4}));lab.position.set(cx+len*.18,cy-th/2+sh*.55,z0+hgt+.16);g.add(lab);
+  /* power cable: sleeved strands from the card edge down to the shroud */
+  if(l.shroud){const sx=cx+len*.22,ez=z0+hgt-1.6,top=cy+th/2,gx=l.bx+l.bw/2+2.6,gz=l.bz+4;const bmc=M.braid();rbox(2.6,.9,1.3,M.plastic(0x0d0d0e),sx,top+.35,ez,g,.15);bundle([[sx,top+.8,ez],[sx,top+2.2,ez],[sx+2.5,top+2.6,ez-1.5],[gx,top+1.2,gz],[gx,-l.C.H/2+l.shroud+.3,gz]],6,[1,0,0],bmc,g,.2)}
+  return g};
+ B.psu=(p,l)=>{const g=new T.Group();const sfx=p.s.form==='SFX';const w=sfx?12.5:15,h=sfx?6.35:8.6,d=sfx?10:14;
+  const x=l.small?l.C.D/2-w/2-4:-l.C.D/2+1.3+w/2,y=-l.C.H/2+.9+h/2,z=0;rbox(w,h,d,M.paint(0x141517),x,y,z,g,.35);
+  const lab=new T.Mesh(new T.PlaneGeometry(w*.62,w*.62/8),new T.MeshStandardMaterial({map:labelTex(p.s.watt+' W  ·  '+p.s.eff.replace('80 PLUS ',''),'#141517','#b9bdc2'),roughness:.6}));lab.position.set(x,y,z+d/2+.02);g.add(lab);
+  if(!l.small){const bm=M.braid();const ex=l.bx+l.bw/2;bundle([[x+w/2-1.5,y+h/2,z+1],[ex+2.6,-l.C.H/2+l.shroud+1.4,l.bz+3.2],[ex+2.2,l.sock.y-3,l.bz+2.8],[ex-.3,l.sock.y-3,l.bz+1.2]],6,[0,1,0],bm,g,.24);
+   bundle([[x-w/2+2,y+h/2,z-2],[-l.C.D/2+3,l.by+l.bh/2+1,l.bz+3],[l.bx-l.bw/2+4.2,l.by+l.bh/2+1.2,l.bz+2],[l.bx-l.bw/2+4.2,l.by+l.bh/2-.8,l.bz+1.1]],4,[1,0,0],bm,g,.22)}
+  return g};
+ B.storage=(arr,l)=>{const g=new T.Group();const m2=arr.filter(x=>x.s.m2),sata=arr.filter(x=>!x.s.m2);
+  m2.forEach((d,i)=>{if(l.ff==='Mini-ITX')rbox(7,2.2,.5,M.brushed(0x5a5e66),l.bx,l.by-l.bh/2+2.5+i*2.6,l.bz+.5,g,.2);else if(i===0)rbox(8,2.3,.5,M.brushed(0x62666e),l.sock.x+1,l.pcieY+2.3,l.bz+.53,g,.2)});
+  sata.forEach((d,i)=>{const hdd=/HDD/.test(d.s.iface);const w=hdd?14.7:10,h=hdd?2.6:.7,dd=hdd?10.2:7;rbox(w,h,dd,hdd?M.metal(0x8d9298):M.paint(0x1f2024),l.small?0:l.C.D/2-w/2-4,(l.small?-l.C.H/2+1:-l.C.H/2+l.shroud+1.3)+h/2+i*(h+.3),l.small?-3:2,g,.15)});
+  return g};
+
+ /* ---------- assembly ---------- */
+ let parts={},cur3={},lay='',first=true;
+ const keyOf=(pt,k)=>k==='storage'?(pt.storage||[]).join(','):(pt[k]||'');
+ const disposeG=g=>{const keep=new Set(gcache.values());g.traverse(o=>{if(o.isMesh){if(!keep.has(o.geometry))o.geometry.dispose();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())}})};
+ function setBad(g,on){g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive){if(on){if(!o.userData.e0)o.userData.e0=[o.material.emissive.getHex(),o.material.emissiveIntensity];o.material.emissive.setHex(0xd42020)}else if(o.userData.e0){o.material.emissive.setHex(o.userData.e0[0]);o.material.emissiveIntensity=o.userData.e0[1];delete o.userData.e0}}});g.userData.bad=on}
+ const ORDER=['case','board','psu','cpu','cooler','ram','storage','gpu'];
+ function update(pt,bad){const l=layout(pt);const lk=JSON.stringify([l.C,l.ff]);const relayout=lk!==lay;lay=lk;LY=l;let delay=0;
+  ORDER.forEach(k=>{const kv=keyOf(pt,k);const dimm=byId[pt.board]?byId[pt.board].s.dimm:4;const changed=relayout||kv!==cur3[k]||(k==='ram'&&parts.ram&&parts.ram.userData.dimm!==dimm)||(k==='case'&&parts.case&&parts.case.userData.ghost!==!pt.case);
+   if(!changed){if(parts[k])setBad(parts[k],bad.has(k));return}
+   if(parts[k]){const old=parts[k];root.remove(old);for(let i=fans.length-1;i>=0;i--){let o=fans[i],hit=false;while(o){if(o===old){hit=true;break}o=o.parent}if(hit)fans.splice(i,1)}disposeG(old);delete parts[k]}
+   cur3[k]=kv;let g=null;
+   if(k==='storage'){const arr=(pt.storage||[]).map(x=>byId[x]).filter(Boolean);if(arr.length)g=B.storage(arr,l)}
+   else if(k==='case')g=B.case(byId[pt.case]||{name:'',brand:''},l);
+   else if(pt[k]&&byId[pt[k]])g=B[k](byId[pt[k]],l,pt);
+   if(!g)return;g.userData.dimm=dimm;g.userData.ghost=k==='case'&&!pt.case;
+   if(g.userData.ghost)g.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=Math.min(o.material.opacity,.16);o.material.depthWrite=false;o.castShadow=false}});
+   root.add(g);parts[k]=g;setBad(g,bad.has(k));
+   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!first){g.userData.anim={t:performance.now()+delay,from:k==='case'?new T.Vector3(0,-5,0):new T.Vector3(0,k==='gpu'?-3:4,30)};g.position.copy(g.userData.anim.from);delay+=90}});
+  warm.position.set(LY.C.D*.1,LY.C.H*.38,LY.C.W/2-4);contact.scale.set(LY.C.D+10,LY.C.W+10,1);
+  fitCam();first=false;idle=0;kick()}
+
+ /* ---------- camera + interaction ---------- */
+ let fitR=40,yaw=.5,pitch=.2,dist=120,tYaw=.5,tPitch=.2,drag=null,idle=0,visible=true,swayUntil=0;
+ function fitCam(){const {D,H,W}=LY.C;fitR=Math.hypot(D,H,W)/2;root.position.y=H/2+1.35}
+ function place(){const cy=LY.C?LY.C.H/2+1.35:24;const vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);dist=fitR/Math.sin(Math.min(vf,hf)/2)*.98;
+  camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,cy+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);camera.lookAt(0,cy,0)}
+ const cv=renderer.domElement;cv.style.touchAction='pan-y';
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:tYaw,pitch:tPitch,id:e.pointerId,moved:false}});
+ addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)<4&&Math.abs(dy)<4)return;if(!drag.moved&&e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.moved=true;try{cv.setPointerCapture(drag.id)}catch(_){}
+  tYaw=Math.max(-1.3,Math.min(1.3,drag.yaw+dx*.008));tPitch=Math.max(.02,Math.min(.75,drag.pitch+dy*.006));idle=performance.now()+8000;kick()});
+ addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()}).observe(el);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+ let raf=0,last=0;const t0=performance.now();
+ function kick(){swayUntil=performance.now()+20000;if(!raf)raf=requestAnimationFrame(loop)}
+ new ResizeObserver(()=>kick()).observe(el);
+ function resize(){const w=el.clientWidth||600,h=el.clientHeight||600,pr=renderer.getPixelRatio();if(cv.width!==Math.round(w*pr)||cv.height!==Math.round(h*pr)){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(composer){composer.setPixelRatio(pr);composer.setSize(w,h)}}}
+ const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+ function loop(now){raf=0;if(!el.isConnected||!visible||document.hidden)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;resize();
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const swaying=!rm&&now<swayUntil;
+  if(!drag&&now>idle&&swaying)tYaw=.5+Math.sin((now-t0)/4500)*.3;
+  yaw+=(tYaw-yaw)*Math.min(1,dt*5);pitch+=(tPitch-pitch)*Math.min(1,dt*5);place();
+  let animating=Math.abs(tYaw-yaw)>.0005||Math.abs(tPitch-pitch)>.0005;
+  Object.values(parts).forEach(g=>{const a=g.userData.anim;if(a){const k=ease((now-a.t)/650);g.position.copy(a.from).multiplyScalar(1-k);if(k>=1){delete g.userData.anim;g.position.set(0,0,0)}else animating=true}
+   if(g.userData.bad){animating=true;const big=g===parts.case;const pulse=big?.1+.1*Math.sin(now/280):.35+.35*Math.sin(now/280);g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&o.userData.e0)o.material.emissiveIntensity=pulse})}});
+  if(!rm&&swaying)fans.forEach(f=>{f.userData.blades.rotation.z+=dt*8});
+  if(composer){camera.layers.set(0);composer.render(dt);renderer.autoClear=false;camera.layers.set(1);renderer.clearDepth();renderer.render(scene,camera);renderer.autoClear=true;camera.layers.enableAll()}else renderer.render(scene,camera);
+  hint.textContent=drag&&drag.moved?'':L('Drag to turn','Эргүүлэхийн тулд чирнэ үү');
+  if(swaying||animating||drag)raf=requestAnimationFrame(loop)}
+ return {el,update}}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('pce:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pce:'+k,JSON.stringify(v))}catch(e){}}};
@@ -2368,12 +2865,12 @@ const S={
  fps:store.get('fps',{cpu:'r5-7600x',gpu:'rtx-4060',ram:16,ch:2,game:'cyberpunk',res:1440,q:'high',rt:0,up:'off',fg:'off',mon:144}),
  mon:store.get('mon',{gpu:'rtx-5070',cpu:'r5-7600x',use:'mixed',bud:'any'}),
  fd:store.get('fd',{use:'fps',bud:'mid',hand:18.5,grip:'claw',conn:'wireless',kb:'tkl',desk:'large'}),
- hideSame:store.get('hideSame',true),
+ hideSame:store.get('hideSame',true),rec:store.get('rec',{use:'game',bud:'mid'}),
  shop:{cat:'',brands:[],tiers:[],q:'',sort:'rel',x:{}},fopen:false,cmpB:[null,null]
 };
-if(!S.builds){const b={id:uid(),name:'1440p example',parts:{cpu:'r5-7600x',board:'tuf-b650-plus',ram:'vengeance-ddr5-6000-32',gpu:'rtx-5070-ti',storage:['sn850x-1tb'],psu:'focus-gx-750',case:'fractal-north',cooler:'ak400'}};S.builds=[b];S.cur=b.id}
+if(!S.builds){const b={id:uid(),name:'1440p example',parts:{cpu:'r5-7600x',board:'tuf-b650-plus',ram:'vengeance-ddr5-6000-32',gpu:'rtx-5070-ti',storage:['sn850x-1tb'],psu:'focus-gx-750',case:'lancool-216',cooler:'ak400'}};S.builds=[b];S.cur=b.id}
 if(!S.setups){const s={id:uid(),name:'My desk (example)',budget:null,items:[{id:'g305',st:'owned'},{id:'24g2sp',st:'owned'},{id:'superlight-2',st:'planned'},{id:'aw2725df',st:'planned'},{id:'cloud-iii',st:'planned'}]};S.setups=[s];S.curSet=s.id}
-const save=()=>{['lang','cart','cmp','fx','builds','cur','setups','curSet','fps','mon','fd','hideSame'].forEach(k=>store.set(k,S[k]))};
+const save=()=>{['lang','cart','cmp','fx','builds','cur','setups','curSet','fps','mon','fd','hideSame','rec'].forEach(k=>store.set(k,S[k]))};
 
 const t=k=>(T[k]||[k,k])[S.lang==='mn'?1:0];
 const L=(en,mn)=>S.lang==='mn'?mn:en;
@@ -2504,7 +3001,7 @@ function chrome(){
  $('#foot').innerHTML=`<div class="wrap"><div><b>PC Essentials Mongolia</b><p style="opacity:.9">${t('footAbout')}</p></div>
  <div><b>${t('footShop')}</b>${CATS.slice(0,8).map(c=>`<a href="#shop-${c.id}">${esc(L(c.en,c.mn))}</a>`).join('')}</div>
  <div><b>&nbsp;</b>${CATS.slice(8).map(c=>`<a href="#shop-${c.id}">${esc(L(c.en,c.mn))}</a>`).join('')}</div>
- <div><b>${t('footTools')}</b><a href="#downloads">${t('nDl')}</a><a href="#fps">${t('nFps')}</a><a href="#builder">${t('nBuilder')}</a><a href="#monitor">${t('nMonitor')}</a><a href="#finder">${t('nFinder')}</a><a href="#compare">${t('nCompare')}</a><a href="#setups">${t('nSetups')}</a></div>
+ <div><b>${t('footTools')}</b><a href="#downloads">${t('nDl')}</a><a href="#builder">${t('nBuilder')}</a><a href="#monitor">${t('nMonitor')}</a><a href="#finder">${t('nFinder')}</a><a href="#compare">${t('nCompare')}</a><a href="#setups">${t('nSetups')}</a></div>
  <div><b>${t('footHelp')}</b><a href="#delivery">${t('delivery')}</a><a href="#track">${t('track')}</a><a href="#status">${t('noticeLink')}</a><a href="#cart">${t('cartT')}</a></div>
  <p class="legal">${t('footLegal')}</p></div>`;
 }
@@ -2558,7 +3055,7 @@ function home(){
  <div class="hxt"><h1>${L('Find what you need.<br>Check it before you buy.','Хэрэгтэйгээ ол.<br>Авахаасаа өмнө шалга.')}</h1>
  <p class="lead">${t('heroP')}</p>
  <div class="cta"><a class="btn pri big" href="#finder">${t('heroA')}</a><a class="arrow" href="#builder">${t('heroB')} <span>→</span></a></div>
- <dl class="hxn"><div><dt>${t('fProducts')}</dt><dd class="num">${P.length}</dd></div><div><dt>${t('fBrands')}</dt><dd class="num">${brands}</dd></div><div><dt>${t('fTools')}</dt><dd class="num">6</dd></div></dl></div>
+ <dl class="hxn"><div><dt>${t('fProducts')}</dt><dd class="num">${P.length}</dd></div><div><dt>${t('fBrands')}</dt><dd class="num">${brands}</dd></div><div><dt>${t('fTools')}</dt><dd class="num">5</dd></div></dl></div>
  <div class="hxp">${hero.map((p,i)=>`<a class="hxi hxi${i}" href="#p-${p.id}"><span class="hxim">${pimg(p)}</span><span class="hxc"><b>${esc(p.brand)} ${esc(p.name)}</b><span class="num">${L('Ref.','Лавлах')} ${usd(p.msrp)}</span></span></a>`).join('')}</div>
  </div></section>
  <section class="wrap catl"><h2 class="sr">${t('catsT')}</h2><ul>${CATS.map(c=>`<li><a href="#shop-${c.id}"><span>${esc(L(c.en,c.mn))}</span><span class="num">${prods(c.id).length}</span></a></li>`).join('')}</ul></section>
@@ -2570,7 +3067,7 @@ function home(){
  <section class="band picksb"><div class="wrap"><div class="sh"><h2>${t('picksT')}</h2><p>${t('picksP')}</p><a class="arrow" href="#picks">${t('seeAll')} <span>→</span></a></div>
  ${pk.map(g=>`<h3 class="gh">${esc(L(g.en,g.mn))}</h3><div class="pgrid" data-ac='{"distance":60,"stagger":0.07}'>${g.items.slice(0,4).map(([id,en,mn])=>card(byId[id],`<p class="why">${esc(L(en,mn))}</p>`)).join('')}</div>`).join('')}</div></section>
  <section class="wrap band"><div class="sh"><h2>${t('toolsT')}</h2><p>${t('toolsP')}</p></div>
- <ol class="toolsl">${[['fps','nFps','tFpsP'],['builder','nBuilder','tBuildP'],['monitor','nMonitor','tMonP'],['finder','nFinder','tFindP'],['compare','nCompare','tCmpP'],['downloads','nDl','tSetP']].map(([h,a,b],i)=>`<li><a href="#${h}"><b>${t(a)}</b><span>${h==='downloads'?L('Drivers, BIOS and the apps your gear needs, from official sources.','Драйвер, BIOS, программууд — албан ёсны эх сурвалжаас.'):t(b)}</span><i>→</i></a></li>`).join('')}</ol></section>
+ <ol class="toolsl">${[['builder','nBuilder','tBuildP'],['monitor','nMonitor','tMonP'],['finder','nFinder','tFindP'],['compare','nCompare','tCmpP'],['downloads','nDl','tSetP']].map(([h,a,b],i)=>`<li><a href="#${h}"><b>${t(a)}</b><span>${h==='downloads'?L('Drivers, BIOS and the apps your gear needs, from official sources.','Драйвер, BIOS, программууд — албан ёсны эх сурвалжаас.'):t(b)}</span><i>→</i></a></li>`).join('')}</ol></section>
  ${shipSection()}
  <section class="wrap band"><div class="sh"><h2>${catName('prebuilt')}</h2><p>${t('houseNote')}</p></div><div class="pgrid">${prods('prebuilt').map(p=>card(p)).join('')}</div></section>`;
 }
@@ -2645,11 +3142,13 @@ function product(id){const p=byId[id];if(!p||p.legacy)return `<section class="wr
  <div class="pp"><div class="art">${pimg(p)}${p.img?(PHOTO[p.id]&&/^https:\/\//.test(PHOTO[p.id].src||'')?`<a class="chip" href="${esc(PHOTO[p.id].src)}" target="_blank" rel="noopener">${L('Photo: official source','Зураг: албан ёсны эх сурвалж')}</a>`:(p.imgNote&&p.img===p.builtin?`<span class="chip imgnote">${esc(L(p.imgNote[0],p.imgNote[1]))}</span>`:'')):`<span class="chip">${t('photoNote')}</span>`}</div>
  <div class="pinfo"><div class="br mute" style="font-weight:600">${esc(p.brand)} · ${esc(catName(p.cat))} · ${tierName(p.tier)}</div><h1>${esc(p.name)}</h1>
  <p class="kl">${esc(keyLine(p))}</p>
+ ${pcPart?plainBlock(p):''}
  ${kn?`<div class="kn">${kn}</div>`:''}
  <div class="buybox"><div class="bp">${priceHtml(p)}${stockChip(p)}</div>
  <dl class="price"><dt>${t('refPrice')}</dt><dd class="num">${usd(p.msrp)}</dd><dt>${t('delivery')}</dt><dd>${t('quoted')}</dd><dt>${t('sku')}</dt><dd class="num">${p.sku}</dd></dl>
  <div class="bb">${addBtn(p,'btn pri big')}<button class="btn big" data-a="cmp" data-id="${id}" aria-pressed="${inCmp(id)}">${CMPI} ${inCmp(id)?t('cmpOn'):t('cmp')}</button></div>
  <div class="bb2"><button class="btn sm" data-a="setup" data-id="${id}">${t('toSetup')}</button>${pcPart?`<button class="btn sm" data-a="tobuild" data-id="${id}">${t('toBuild')}</button>`:''}${p.cat==='prebuilt'?`<button class="btn sm" data-a="openhouse" data-id="${id}">${t('openBuilder')}</button>`:''}</div>
+ ${pcPart?fitLine(p):''}
  <p class="mute" style="font-size:13px">${t('msrpNote')}</p></div>
  ${p.pending?`<div class="alert warn"><div><b>${t('pendingProd')}</b>${L('Shown so you can track it. It cannot be ordered until verified details and a supplier are confirmed.','Хянахад зориулж харуулав. Баталгаат мэдээлэл, нийлүүлэгч батлагдах хүртэл захиалах боломжгүй.')}</div></div>`:''}
  ${p.s&&p.s.note?`<div class="alert info"><div>${esc(p.s.note)}</div></div>`:''}
@@ -2667,79 +3166,6 @@ function product(id){const p=byId[id];if(!p||p.legacy)return `<section class="wr
 const cpuOf=id=>byId[id],gpuOf=id=>byId[id];
 function fgSupport(g,game){const a=g.s.arch;if(!game.fg)return[];if(a==='blackwell')return['2x','3x','4x'];if(a==='ada'||a==='rdna4'||a==='rdna3')return['2x'];return[]}
 function upTech(g,game){if(!game.up.length)return null;const a=g.s.arch;if((a==='blackwell'||a==='ada'||a==='ampere')&&game.up.includes('dlss'))return a==='blackwell'?'DLSS 4':'DLSS';if(a==='rdna4'&&game.up.includes('fsr'))return 'FSR 4';if(a==='battlemage'&&game.up.includes('xess'))return 'XeSS';if(game.up.includes('fsr'))return 'FSR';if(game.up.includes('fsr1'))return 'FSR 1';return null}
-function est(o){
- const g=gpuOf(o.gpu),c=cpuOf(o.cpu),game=GAMES.find(x=>x.id===o.game);if(!g||!c||!game)return null;
- const notes=[];const light=game.light;
- const resF={1080:1,1440:light?.8:.7,2160:light?.55:.4}[o.res];
- const qF={low:1.6,medium:1.3,high:1,ultra:.84}[o.q];
- let vF=1;if(g.s.vram<=8&&game.heavy&&(o.res>=1440||o.q==='ultra')){vF=.85;notes.push(L('8 GB VRAM is likely to limit this game at these settings.','Энэ тохиргоонд 8 ГБ VRAM хязгаар болох магадлалтай.'))}
- let rtF=1;if(o.rt){if(!game.rt)rtF=1;else{rtF=RT_ARCH[g.s.arch]||0;if(!rtF)return{err:t('noRT')}}}
- const tech=upTech(g,game);let upF=1;if(o.up!=='off'&&tech){const m={quality:1.35,balanced:1.5,perf:1.7}[o.up]||1;upF=o.res===1080?1+(m-1)*.7:m;if(tech==='FSR 1')upF=1+(upF-1)*.8}
- const gF=game.a*(g.s.idx/100)*resF*qF*vF*rtF*upF;
- let ramF=1;if(o.ram<=8){ramF=game.heavy?.65:.8;notes.push(L('8 GB of RAM causes stutter in many current games; 16 GB is the practical minimum.','8 ГБ RAM олон тоглоомд гацалт үүсгэнэ; 16 ГБ бол бодит доод хэмжээ.'))}else if(o.ram===16&&game.heavy)ramF=.96;
- if(o.ch===1){ramF*=.85;notes.push(L('A single memory stick halves memory bandwidth; two matched sticks are faster.','Ганц санах ой зурвасыг хоёр дахин бууруулна; хос модуль хурдан.'))}
- const cF=game.c*(c.s.gi/100)*ramF*({low:1.08,medium:1.04,high:1,ultra:.96}[o.q])*(o.rt&&game.rt?.9:1);
- let base=Math.pow(Math.pow(gF,-4)+Math.pow(cF,-4),-1/4);let capped=false;
- if(game.cap&&base>game.cap){base=game.cap;capped=true}
- const fgs=fgSupport(g,game);const fg=fgs.includes(o.fg)?o.fg:'off';const mult={'2x':1.75,'3x':2.5,'4x':3.2}[fg]||1;
- const disp=base*mult;
- const lim=capped?'cap':cF<gF*.85?'cpu':gF<cF*.85?'gpu':'bal';
- return{base,disp,g:gF,c:cF,lim,fg,fgs,tech,notes,game,gpu:g,cpu:c,lo:base*.75,hi:base*1.25,mult};
-}
-const TIERS=[60,75,144,165,240,360,480];
-const recHz=f=>{let r=60;for(const h of TIERS)if(h<=f*1.1)r=h;return r};
-
-function fps(){const o=S.fps;const r=est(o);const game=GAMES.find(x=>x.id===o.game);const g=gpuOf(o.gpu);
- const gpuOpts=`<optgroup label="${L('Sold here','Энд зарагддаг')}">${prods('gpu').map(x=>`<option value="${x.id}" ${o.gpu===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup><optgroup label="${t('legacy')}">${LEGACY_GPU.map(x=>`<option value="${x.id}" ${o.gpu===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`;
- const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(([v,l,dis])=>`<button type="button" data-fps="${k}" data-v="${v}" class="${String(o[k])===String(v)?'on':''}" ${dis?'disabled style="opacity:.4"':''} aria-pressed="${String(o[k])===String(v)}">${l}</button>`).join('')}</div>`;
- const fgs=g&&game?fgSupport(g,game):[];const tech=g&&game?upTech(g,game):null;
- let res='';
- if(!r)res=`<div class="empty">${L('Choose a CPU, GPU and game.','CPU, GPU, тоглоом сонгоно уу.')}</div>`;
- else if(r.err)res=`<div class="alert bad"><div><b>${t('unsupported')}</b>${esc(r.err)}</div></div>`;
- else{const pct=x=>Math.min(100,x/Math.max(r.g,r.c)*100);
-  const limTxt={gpu:t('gpuBound'),cpu:t('cpuBound'),bal:t('balancedB'),cap:t('capBound')}[r.lim];
-  const rh=recHz(r.fg!=='off'?r.disp:r.base);
-  const ups=upgrades(o,r);
-  res=`<div class="panel"><div class="mute" style="font-weight:600">${t('estAvg')} · ${esc(r.game.name)}</div>
-  <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="big num" id="fpsBig">${Math.round(r.fg!=='off'?r.disp:r.base)}</span><span style="font-weight:700">FPS</span><span class="chip warn">${L('Model estimate','Загварын таамаг')}</span></div>
-  <div class="two" style="margin-top:10px"><div><span class="mute">${t('range')}</span><br><b class="num nw">${Math.round(r.lo*(r.mult))}–${Math.round(r.hi*(r.mult))} FPS</b></div><div><span class="mute">${t('lows')}</span><br><b>${t('lowsNA')}</b></div></div>
-  ${r.fg!=='off'?`<div class="alert info" style="margin-top:12px"><div><b>${t('baseFps')}: <span class="num">${Math.round(r.base)}</span> FPS</b>${L(`Frame generation (${r.fg}) adds displayed frames for smoothness, but input still responds at the rendered rate and latency rises slightly.`,`Кадр үүсгэлт (${r.fg}) харагдах кадрыг нэмж жигд болгоно, гэхдээ оролт рендерлэсэн хурдаар хариулж, саатал бага зэрэг нэмэгдэнэ.`)}</div></div>`:''}
-  <h3 style="margin:20px 0 10px">${t('limiter')}: ${limTxt}</h3>
-  <div class="rows"><div class="row"><span>${t('gpuCeil')}</span><div class="meter"><i style="width:${pct(r.g)}%"></i></div><b class="num nw">${Math.round(r.g)}</b></div><div class="row"><span>${t('cpuCeil')}</span><div class="meter"><i style="width:${pct(r.c)}%;background:var(--red)"></i></div><b class="num nw">${Math.round(r.c)}</b></div></div>
-  ${r.lim==='cap'?`<p class="mute" style="margin-top:8px">${esc(r.game.note||L('This game caps its frame rate here.','Энэ тоглоом FPS-ээ энд хязгаарладаг.'))}</p>`:''}
-  ${r.notes.map(n=>`<div class="alert warn" style="margin-top:10px"><div>${esc(n)}</div></div>`).join('')}
-  <h3 style="margin:22px 0 8px">${t('monRec')}: <span class="num">${rh} Hz</span></h3><p class="mute">${rh>o.mon?L(`Your ${o.mon} Hz monitor shows fewer frames than this PC produces here. A ${rh} Hz monitor would display them.`,`Таны ${o.mon} Гц дэлгэц энэ PC-ийн үйлдвэрлэж буйгаас цөөн кадр харуулна. ${rh} Гц дэлгэц бүгдийг харуулна.`):L(`Your ${o.mon} Hz monitor already matches or exceeds what this setup renders here; a faster monitor would add little in this game.`,`Таны ${o.mon} Гц дэлгэц хангалттай; илүү хурдан дэлгэц энэ тоглоомд бага нэмэр болно.`)}</p>
-  <h3 style="margin:22px 0 10px">${t('upgT')}</h3><div class="rows">${ups.map(u=>`<div class="it" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(u.l)}</b><br><span class="mute" style="font-size:14px">${esc(u.d)}</span></div><b class="num nw ${u.gain>=15?'ok-t':u.gain<5?'mute':''}">${u.gain>0?'+':''}${u.gain}%</b></div>`).join('')}</div>
-  <p style="margin-top:16px;font-size:14px"><b>${t('conf')}:</b> <span class="warn-t">${t('confLow')}</span></p></div>`}
- return `<section class="wrap band"><h1>${t('fpsT')}</h1><p class="mute" style="margin:10px 0 24px;max-width:66ch">${t('fpsP')}</p>
- <div class="tool2"><div class="ctl panel">
- <div><label for="f-cpu">${t('cpu')}</label><select id="f-cpu" data-fsel="cpu">${prods('cpu').map(x=>`<option value="${x.id}" ${o.cpu===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
- <div><label for="f-gpu">${t('gpu')}</label><select id="f-gpu" data-fsel="gpu">${gpuOpts}</select></div>
- <div class="two"><div><label for="f-ram">${t('ram')}</label><select id="f-ram" data-fsel="ram">${[8,16,32,64].map(v=>`<option value="${v}" ${o.ram===v?'selected':''}>${v} GB</option>`).join('')}</select></div><div><label for="f-ch">${L('Configuration','Тохиргоо')}</label><select id="f-ch" data-fsel="ch"><option value="2" ${o.ch===2?'selected':''}>${t('dualCh')}</option><option value="1" ${o.ch===1?'selected':''}>${t('singleCh')}</option></select></div></div>
- <div><label for="f-game">${t('game')}</label><select id="f-game" data-fsel="game">${GAMES.map(x=>`<option value="${x.id}" ${o.game===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
- <div><label>${t('res')}</label>${seg('res',[[1080,'1080p'],[1440,'1440p'],[2160,'4K']])}</div>
- <div><label>${t('qual')}</label>${seg('q',[['low',t('low')],['medium',t('medium')],['high',t('high')],['ultra',t('ultra')]])}</div>
- <div><label>${t('rt')}</label>${seg('rt',[[0,t('off')],[1,t('on'),!game.rt]])}${!game.rt?`<p class="mute" style="font-size:13px;margin-top:4px">${L('Not available in this game.','Энэ тоглоомд байхгүй.')}</p>`:''}</div>
- <div><label>${t('up')}${tech?` · ${tech}`:''}</label>${seg('up',[['off',t('off')],['quality',t('qualityM'),!tech],['balanced',t('balanced'),!tech],['perf',t('perf'),!tech]])}${!tech?`<p class="mute" style="font-size:13px;margin-top:4px">${L('No upscaler for this game and GPU in our data.','Энэ тоглоом, GPU-д upscaler бүртгэгдээгүй.')}</p>`:''}</div>
- <div><label>${t('fg')}</label>${seg('fg',[['off',t('off')],['2x','2×',!fgs.includes('2x')],['3x','3×',!fgs.includes('3x')],['4x','4×',!fgs.includes('4x')]])}<p class="mute" style="font-size:13px;margin-top:4px">${fgs.length?(fgs.length>1?L('DLSS 4 multi-frame generation available.','DLSS 4 олон кадр үүсгэлт боломжтой.'):L('2× frame generation available.','2× кадр үүсгэлт боломжтой.')):L('Not supported for this GPU and game.','Энэ GPU, тоглоомд дэмжигдэхгүй.')}</p></div>
- <div><label for="f-mon">${L('Your monitor','Таны дэлгэц')}</label><select id="f-mon" data-fsel="mon">${TIERS.map(h=>`<option value="${h}" ${o.mon===h?'selected':''}>${h} Hz</option>`).join('')}</select></div>
- </div><div class="res" aria-live="polite">${res}</div></div>
- <details class="panel" style="margin-top:24px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">${t('method')}</summary><div style="display:grid;gap:10px;margin-top:10px;max-width:72ch">
- <p>${L('1. Each game has an anchor frame rate for a reference GPU (RTX 4060) at 1080p High, and a separate CPU-side ceiling for a reference CPU (Ryzen 5 5600).','1. Тоглоом бүр жишиг GPU (RTX 4060) 1080p High дээрх суурь FPS ба жишиг CPU (Ryzen 5 5600)-ийн дээд хязгаартай.')}</p>
- <p>${L('2. The GPU ceiling scales the anchor by the relative GPU index, resolution, quality, VRAM, ray-tracing cost for that architecture and upscaling. The CPU ceiling scales by the gaming index and RAM configuration.','2. GPU-ийн хязгаарыг харьцангуй индекс, нягтрал, чанар, VRAM, ray tracing, upscaling-аар; CPU-ийн хязгаарыг тоглоомын индекс, RAM-аар тооцно.')}</p>
- <p>${L('3. The two ceilings are blended with a soft minimum, so the slower part dominates. Engine caps apply. Frame generation multiplies displayed frames only.','3. Хоёр хязгаарыг зөөлөн минимумаар нэгтгэж, удаан хэсэг давамгайлна. Тоглоомын хязгаар үйлчилнэ. Кадр үүсгэлт зөвхөн харагдах кадрыг үржүүлнэ.')}</p>
- <p><b>${L('Status:','Төлөв:')}</b> ${L('The anchors and indices are approximate calibrations, not yet verified against a published benchmark for each game, so every result carries a ±25% range and is labelled a model estimate. 1% lows are not estimated because frame-time behaviour cannot be derived reliably from averages. Replace the anchors with sourced benchmark figures to raise confidence.','Суурь утга, индексүүд нь ойролцоо тохируулга бөгөөд тоглоом бүрийн нийтлэгдсэн бенчмаркаар баталгаажаагүй тул үр дүн ±25% мужтай, загварын таамаг гэж тэмдэглэгдэнэ. 1% low-ийг дунджаас найдвартай гаргах боломжгүй тул тооцоолоогүй.')}</p></div></details></section>`;
-}
-function upgrades(o,r){const out=[];const cur=r.fg!=='off'?r.disp:r.base;const gain=x=>{const e=est(x);return e&&!e.err?Math.round(((e.fg!=='off'?e.disp:e.base)/cur-1)*100):0};
- const g=r.gpu,c=r.cpu;
- const ng=prods('gpu').filter(x=>x.s.idx>=g.s.idx*1.3&&(o.rt?RT_ARCH[x.s.arch]:1)).sort((a,b)=>a.msrp-b.msrp)[0];
- if(ng)out.push({l:L('GPU','GPU')+' → '+ng.name,d:L(`Cheapest card here with at least 30% more GPU index (launch MSRP ${usd(ng.msrp)}).`,`30%-иас дээш индекстэй хамгийн хямд карт (анхны үнэ ${usd(ng.msrp)}).`),gain:gain(Object.assign({},o,{gpu:ng.id}))});
- const nc=prods('cpu').filter(x=>x.s.gi>=c.s.gi*1.12).sort((a,b)=>a.msrp-b.msrp)[0];
- if(nc)out.push({l:'CPU → '+nc.name,d:L(`Cheapest CPU here with at least 12% more gaming index. Check that your motherboard supports it (socket ${nc.s.socket}).`,`12%-иас дээш тоглоомын индекстэй хамгийн хямд CPU. Эх хавтан дэмжих эсэхийг шалгана уу (${nc.s.socket}).`),gain:gain(Object.assign({},o,{cpu:nc.id}))});
- if(o.ram<16||o.ch===1)out.push({l:'RAM → 2 × 8/16 GB',d:L('Dual-channel and at least 16 GB.','Хоёр суваг, 16 ГБ-аас дээш.'),gain:gain(Object.assign({},o,{ram:Math.max(16,o.ram),ch:2}))});
- else out.push({l:'RAM → 32 GB',d:L('Little frame-rate gain at 16 GB dual channel; helps with background apps.','16 ГБ хоёр сувагт FPS бага нэмэгдэнэ; бусад программ ажиллахад тустай.'),gain:gain(Object.assign({},o,{ram:32}))});
- return out}
-
 /* ---------- BUILDER ---------- */
 const SLOTS=[['cpu','pCpu'],['board','pBoard'],['ram','pRam'],['gpu','pGpu'],['psu','pPsu'],['case','pCase'],['cooler','pCooler']];
 const PEAK={'i7-14700k':253,'i5-14600k':181,'i5-12400f':117,'u7-265k':250,'u5-245k':159};
@@ -2755,7 +3181,7 @@ function check(pt){const R=[],A=(lvl,en,mn)=>R.push({lvl,en,mn});
  if(r&&c&&!c.s.mem.includes(r.s.type))A('bad',`${c.name} supports ${c.s.mem} only.`,`${c.name} зөвхөн ${c.s.mem} дэмжинэ.`);
  if(r&&r.s.gb<16)A('warn','16 GB is the practical minimum for current games.','Одоогийн тоглоомд 16 ГБ бол доод хэмжээ.');
  if(b&&cs){if(!cs.s.ffs.includes(b.s.ff))A('bad',`${cs.name} does not fit ${b.s.ff} motherboards.`,`${cs.name}-д ${b.s.ff} хавтан багтахгүй.`);else A('ok',`${b.s.ff} board fits the case.`,`${b.s.ff} хавтан кейсэд багтана.`)}
- if(g&&cs){if(g.s.len==null)A('warn',`${g.name} length varies by partner model. This case takes up to ${cs.s.gpu} mm; check the exact card.`,`${g.name}-ийн урт загвараас хамаарна. Кейс ${cs.s.gpu} мм хүртэл; картаа шалгана уу.`);else if(g.s.len>cs.s.gpu)A('bad',`GPU is ${g.s.len} mm; the case fits ${cs.s.gpu} mm.`,`GPU ${g.s.len} мм; кейс ${cs.s.gpu} мм.`);else A(cs.s.gpu-g.s.len<20?'warn':'ok',`GPU clearance: ${g.s.len} mm card, ${cs.s.gpu} mm maximum (${cs.s.gpu-g.s.len} mm spare, before front fans or radiator).`,`GPU зай: ${g.s.len} мм карт, дээд ${cs.s.gpu} мм (${cs.s.gpu-g.s.len} мм илүү, урд сэнс/радиатороос өмнө).`)}
+ if(g&&cs){if(g.s.len==null&&cs.s.gpu>=360)A('info',`${g.name} length varies by maker (most versions are under 340 mm). This case takes up to ${cs.s.gpu} mm, so almost every version fits.`,`${g.name}-ийн урт үйлдвэрлэгчээс хамаарна (ихэнх нь 340 мм-ээс богино). Кейс ${cs.s.gpu} мм хүртэл багтаах тул бараг бүх хувилбар таарна.`);else if(g.s.len==null)A('warn',`${g.name} length varies by partner model. This case takes up to ${cs.s.gpu} mm; check the exact card.`,`${g.name}-ийн урт загвараас хамаарна. Кейс ${cs.s.gpu} мм хүртэл; картаа шалгана уу.`);else if(g.s.len>cs.s.gpu)A('bad',`GPU is ${g.s.len} mm; the case fits ${cs.s.gpu} mm.`,`GPU ${g.s.len} мм; кейс ${cs.s.gpu} мм.`);else A(cs.s.gpu-g.s.len<20?'warn':'ok',`GPU clearance: ${g.s.len} mm card, ${cs.s.gpu} mm maximum (${cs.s.gpu-g.s.len} mm spare, before front fans or radiator).`,`GPU зай: ${g.s.len} мм карт, дээд ${cs.s.gpu} мм (${cs.s.gpu-g.s.len} мм илүү, урд сэнс/радиатороос өмнө).`)}
  if(co&&c){if(!co.s.sockets.includes(c.s.socket))A('bad',`${co.name} does not support ${c.s.socket}.`,`${co.name} нь ${c.s.socket} дэмжихгүй.`);if(co.s.cls<c.s.tdp)A('warn',`${co.name} is a light cooler for a ${c.s.tdp} W CPU; expect higher temperatures under sustained load.`,`${c.s.tdp} Вт CPU-д ${co.name} сул; удаан ачаалалд халалт ихэснэ.`);else A('ok',`Cooler capacity suits a ${c.s.tdp} W CPU (rule-of-thumb class).`,`Хөргөгч ${c.s.tdp} Вт CPU-д тохирно (ойролцоо ангилал).`)}
  if(co&&cs){if(co.s.kind==='air'&&co.s.height>cs.s.cooler)A('bad',`Cooler is ${co.s.height} mm tall; the case allows ${cs.s.cooler} mm.`,`Хөргөгч ${co.s.height} мм; кейс ${cs.s.cooler} мм.`);else if(co.s.kind==='air')A('ok',`Cooler height ${co.s.height} mm fits (${cs.s.cooler} mm max).`,`Хөргөгч ${co.s.height} мм багтана (${cs.s.cooler} мм).`);if(co.s.kind==='aio'&&co.s.rad>cs.s.rad)A('bad',`${co.s.rad} mm radiator; the case supports up to ${cs.s.rad} mm.`,`${co.s.rad} мм радиатор; кейс ${cs.s.rad} мм хүртэл.`)}
  if(ps&&cs){if(!cs.s.psu.includes(ps.s.form)&&ps.s.form==='ATX')A('bad',`${cs.name} takes SFX power supplies only.`,`${cs.name}-д зөвхөн SFX тэжээл.`);if(ps.s.form==='SFX'&&cs.s.psu.includes('ATX')&&!cs.s.psu.includes('SFX'))A('info','SFX units fit ATX cases with an SFX-to-ATX bracket; check whether one is included.','SFX тэжээл ATX кейсэд адаптераар багтана; багтсан эсэхийг шалгана уу.')}
@@ -2769,23 +3195,6 @@ function check(pt){const R=[],A=(lvl,en,mn)=>R.push({lvl,en,mn});
 }
 const checksHtml=R=>`<div class="rows" style="margin-top:10px">${R.length?R.map(x=>`<div class="alert ${x.lvl}"><div>${esc(L(x.en,x.mn))}</div></div>`).join(''):`<div class="empty">${t('startBuild')}</div>`}</div>`;
 const buildCost=pt=>{let s=0,m=0;Object.values(pt).flat().filter(Boolean).forEach(id=>{const p=byId[id];if(p&&p.msrp!=null)s+=p.msrp;else m++});return{s,m}};
-function builder(){const b=cur(),pt=b.parts;const R=check(pt);const {load,rec}=power(pt);const ct=buildCost(pt);const bad=R.filter(x=>x.lvl==='bad').length,warn=R.filter(x=>x.lvl==='warn').length;
- const opt=(cat,sel)=>`<option value="">${t('none')}</option>`+prods(cat).map(x=>`<option value="${x.id}" ${sel===x.id?'selected':''}>${esc(x.brand+' '+x.name)}${hint(cat,x,pt)}</option>`).join('');
- return `<section class="wrap band"><h1>${t('builderT')}</h1><p class="mute" style="margin:10px 0 22px;max-width:70ch">${t('builderP')}</p>
- <div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:20px"><div style="flex:1 1 220px"><label for="b-sel">${t('builds')}</label><select id="b-sel">${S.builds.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
- <button class="btn sm" data-a="bnew">${t('newBuild')}</button><button class="btn sm" data-a="bdup">${t('dup')}</button><button class="btn sm" data-a="bren">${t('rename')}</button><button class="btn sm" data-a="bdel" ${S.builds.length<2?'disabled':''}>${t('del')}</button></div>
- <div class="tool2" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)"><div class="panel">
- ${SLOTS.map(([k,l])=>`<div class="slot"><b><label for="s-${k}" style="margin:0">${t(l)}</label></b><select id="s-${k}" data-slot="${k}">${opt(k,pt[k])}</select><span class="num nw mute" style="font-size:14px">${pt[k]?usd(byId[pt[k]].msrp):''}</span></div>`).join('')}
- <div class="slot" style="align-items:start"><b>${t('pStorage')}</b><div style="display:grid;gap:8px">${(pt.storage||[]).map((s,i)=>`<div style="display:flex;gap:6px"><select data-drive="${i}" aria-label="${t('pStorage')} ${i+1}">${prods('storage').map(x=>`<option value="${x.id}" ${s===x.id?'selected':''}>${esc(x.brand+' '+x.name)}</option>`).join('')}</select><button class="btn sm" data-a="drm" data-i="${i}" aria-label="${t('remove')}">✕</button></div>`).join('')}<button class="btn sm" data-a="dadd">${t('addDrive')}</button></div><span></span></div>
- </div>
- <div class="res"><div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>${t('checks')}</h3><span class="chip ${bad?'bad':warn?'warn':'ok'}">${bad?bad+' '+L('problems','асуудал'):warn?warn+' '+L('warnings','анхааруулга'):t('allGood')}</span></div>
- ${checksHtml(R)}
- <h3 style="margin:20px 0 8px">${t('power')}</h3><div class="rows"><div class="row"><span>${t('load')}</span><div class="meter"><i style="width:${Math.min(100,load/Math.max(rec,load)*100)}%;background:var(--red)"></i></div><b class="num nw">${load} W</b></div><div class="row"><span>${t('recPsu')}</span><div class="meter"><i style="width:100%"></i></div><b class="num nw">${rec} W</b></div></div>
- <p class="mute" style="font-size:13px;margin-top:6px">${L('CPU peak power + GPU board power + ~75 W for board, memory, drives and fans; recommendation adds 30% headroom or the GPU maker’s figure, whichever is higher.','CPU дээд хэрэглээ + GPU + хавтан, санах ой, диск, сэнсэнд ~75 Вт; зөвлөмж нь 30% нөөц эсвэл GPU үйлдвэрлэгчийн утгаас их нь.')}</p>
- <h3 style="margin:20px 0 6px">${t('buildCost')}</h3><p><b class="num" style="font-size:28px">${usd(ct.s)}</b> <span class="mute">${ct.m?`+ ${ct.m} ${t('missing')}`:''}</span></p><p class="mute" style="font-size:14px">${t('msrpNote')} ${t('mnPrice')}: ${t('stPending')}.</p>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn pri" data-a="badd">${t('add')}</button><a class="btn" href="#fps" data-a="bfps">${t('nFps')}</a></div></div></div></div>
- ${S.builds.length>1?cmpBuilds():''}</section>`;
-}
 function hint(cat,x,pt){const c=byId[pt.cpu],b=byId[pt.board],cs=byId[pt.case];
  if(cat==='board'&&c&&x.s.socket!==c.s.socket)return ' — '+L('wrong socket','сокет таарахгүй');
  if(cat==='cpu'&&b&&x.s.socket!==b.s.socket)return ' — '+L('wrong socket','сокет таарахгүй');
@@ -2813,29 +3222,30 @@ const LINK={'DP 1.2':17.28,'DP 1.4':25.92,'DP 2.1':52.22,'DP 2.1 UHBR20':77.37,'
 function gpuDP(g){const o=g.s.out||'';if(/2\.1b/.test(o))return 'DP 2.1 UHBR20';if(/2\.1/.test(o))return 'DP 2.1';return 'DP 1.4'}
 function bwCheck(m,g){const need=m.s.w*m.s.h*m.s.hz*24*1.05/1e9;const mdp='DP '+m.s.dp;const dp=Math.min(LINK[mdp]||25.92,LINK[gpuDP(g)]);const hd=LINK['HDMI '+m.s.hdmi]||0;const best=Math.max(dp,hd);const via=best===dp?'DisplayPort':'HDMI';
  return{need,best,via,ok:need<=best,dsc:need>best&&m.s.dsc}}
-function monitor(){const o=S.mon;const g=byId[o.gpu],c=byId[o.cpu];const base={cpu:o.cpu,gpu:o.gpu,ram:32,ch:2,q:'high',rt:0,up:'off',fg:'off'};
- const es=r=>est(Object.assign({},base,{game:'cs2',res:r})),aa=r=>est(Object.assign({},base,{game:'cyberpunk',res:r,up:upTech(g,GAMES[6])?'quality':'off'}));
- const resRows=[1080,1440,2160].map(r=>{const e=es(r),a=aa(r);return{r,e:e.base,a:a.base,he:recHz(e.base),ha:recHz(a.base)}});
- const want=o.use==='esports'?'he':'ha';
- const score=m=>{const rr=resRows.find(x=>x.r===m.s.h)||resRows[0];let target=o.use==='work'?60:o.use==='mixed'?Math.round((rr.he+rr.ha)/2):rr[want];let s=-Math.abs(Math.log(m.s.hz/Math.max(60,target)));
-  if(o.use==='work')s+=m.s.h>=2160?1.2:m.s.h>=1440?.4:0;if(o.use==='esports'&&m.s.h===1080)s+=.3;if(o.use==='aaa'&&m.s.h>=1440)s+=.3;if(o.bud!=='any'&&m.tier!==o.bud&&!(o.bud==='premium'&&m.tier==='enthusiast'))s-=1.5;const bw=bwCheck(m,g);if(!bw.ok&&!bw.dsc)s-=1;return s};
+function monitor(){const o=S.mon;const g=byId[o.gpu];const ix=g.s.idx;
+ /* General guidance by graphics-card class, not a per-game benchmark */
+ const fit=h=>h===1080?(ix>=60?2:1):h===1440?(ix>=170?2:ix>=110?1:-1):(ix>=300?2:ix>=220?1:ix>=170?-1:-3);
+ const FIT={2:['Great fit','Маш сайн'],1:['Good, some settings lower','Сайн, зарим тохиргоо бага'],'-1':['Needs lower settings or upscaling','Бага тохиргоо эсвэл upscaling хэрэгтэй'],'-3':['Too demanding for this card','Энэ картад хэт хүнд']};
+ const score=m=>{let s=fit(m.s.h)*1.2;const hz=m.s.hz;
+  if(o.use==='esports'){s+=hz>=360?1.6:hz>=240?1.4:hz>=165?.6:0;if(m.s.h===2160)s-=1.2}
+  if(o.use==='aaa'){s+=m.s.h>=1440?.8:0;s+=hz>=144&&hz<=240?.4:0}
+  if(o.use==='mixed'){s+=m.s.h===1440?.8:0;s+=hz>=165?.5:0}
+  if(o.use==='work'){s=(m.s.h>=2160?2.4:m.s.h>=1440?1.2:0)+(fit(m.s.h)>=1?.3:0)}
+  if(o.bud!=='any'&&m.tier!==o.bud&&!(o.bud==='premium'&&m.tier==='enthusiast'))s-=1.5;const bw=bwCheck(m,g);if(!bw.ok&&!bw.dsc)s-=1;return s};
  const ms=prods('monitor').map(m=>({m,sc:score(m)})).sort((a,b)=>b.sc-a.sc);
- const why=m=>{const rr=resRows.find(x=>x.r===m.s.h)||resRows[0];const bw=bwCheck(m,g);const out=[];
-  out.push(L(`At ${m.s.h}p this PC is estimated near ${Math.round(rr.e)} FPS in CS2 and ${Math.round(rr.a)} FPS in Cyberpunk 2077 (High${upTech(g,GAMES[6])?', upscaling Quality':''}).`,`${m.s.h}p-д энэ PC CS2-д ~${Math.round(rr.e)}, Cyberpunk 2077-д ~${Math.round(rr.a)} FPS гэж тооцоологдов.`));
-  if(m.s.hz>Math.max(rr.e,rr.a)*1.15&&o.use!=='work')out.push(L(`Its ${m.s.hz} Hz is above what this PC renders here, so some refresh headroom goes unused until a GPU/CPU upgrade.`,`${m.s.hz} Гц нь энэ PC-ийн рендерээс өндөр тул сайжруулалт хүртэл нөөц ашиглагдахгүй.`));
-  else if(o.use!=='work')out.push(L(`${m.s.hz} Hz is well matched to those frame rates.`,`${m.s.hz} Гц нь эдгээр FPS-тэй сайн таарна.`));
-  out.push(bw.ok?L(`Bandwidth: needs about ${bw.need.toFixed(1)} Gbps at 8-bit; ${bw.via} on this GPU carries ${bw.best.toFixed(1)} Gbps.`,`Зурвас: 8-бит ~${bw.need.toFixed(1)} Гбит/с; ${bw.via} ${bw.best.toFixed(1)} Гбит/с дамжуулна.`):bw.dsc?L(`Needs ~${bw.need.toFixed(1)} Gbps, above the ${bw.best.toFixed(1)} Gbps link, so full refresh uses DSC (visually lossless compression), which this GPU supports.`,`~${bw.need.toFixed(1)} Гбит/с шаардана; холболт ${bw.best.toFixed(1)} тул DSC шахалт ашиглана.`):L(`Needs ~${bw.need.toFixed(1)} Gbps but the best link is ${bw.best.toFixed(1)} Gbps: full refresh may not be reachable.`,`~${bw.need.toFixed(1)} Гбит/с шаардана, холболт ${bw.best.toFixed(1)}: бүрэн давтамж хүрэхгүй байж магадгүй.`));
+ const why=m=>{const bw=bwCheck(m,g);const out=[];const f=fit(m.s.h);const rn=m.s.h===2160?'4K':m.s.h+'p';
+  out.push(L(`${rn} with the ${g.name}: ${FIT[f][0].toLowerCase()}.`,`${g.name}-тэй ${rn}: ${FIT[f][1].toLowerCase()}.`));
+  if(o.use==='esports')out.push(m.s.hz>=240?L(`${m.s.hz} Hz: light competitive games such as CS2 or Valorant can run this fast on a good CPU.`,`${m.s.hz} Гц: CS2, Valorant зэрэг хөнгөн тоглоом сайн CPU-тэй бол ийм хурдан ажиллана.`):L(`${m.s.hz} Hz: fine, but competitive players usually want 240 Hz or more.`,`${m.s.hz} Гц: болно, гэхдээ өрсөлдөөнт тоглогчид 240 Гц-ээс дээшийг сонгодог.`));
+  out.push(bw.ok?L(`Cable: ${bw.via} on this card carries the full ${m.s.hz} Hz.`,`Кабель: энэ картын ${bw.via} бүрэн ${m.s.hz} Гц дамжуулна.`):bw.dsc?L(`Full ${m.s.hz} Hz uses DSC compression (no visible difference), which this card supports.`,`Бүрэн ${m.s.hz} Гц-д DSC шахалт ашиглана (ялгаа харагдахгүй); энэ карт дэмжинэ.`):L(`This card’s outputs may not reach the full ${m.s.hz} Hz at this resolution.`,`Энэ картын гаралт энэ нягтралд бүрэн ${m.s.hz} Гц хүрэхгүй байж магадгүй.`));
   out.push(L(`Adaptive sync: ${m.s.sync}.`,`Adaptive sync: ${m.s.sync}.`));return out};
  const sel=(id,k,opts)=>`<select id="${id}" data-mon="${k}">${opts}</select>`;
- return `<section class="wrap band"><h1>${t('monT')}</h1><p class="mute" style="margin:10px 0 24px;max-width:66ch">${t('monP')}</p>
+ return `<section class="wrap band"><h1>${t('monT')}</h1><p class="mute" style="margin:10px 0 24px;max-width:66ch">${L('Tell us your graphics card and what you play. We suggest a screen size and speed it can actually use, and check the cable can carry it.','Видео карт, юу тоглодгоо сонгоход ашиглаж чадах дэлгэцийн хэмжээ, хурдыг санал болгож, кабель дамжуулж чадах эсэхийг шалгана.')}</p>
  <div class="tool2"><div class="ctl panel">
  <div><label for="m-gpu">${t('gpu')}</label>${sel('m-gpu','gpu',prods('gpu').concat(LEGACY_GPU.map(x=>byId[x.id])).map(x=>`<option value="${x.id}" ${o.gpu===x.id?'selected':''}>${esc(x.name)}${x.legacy?' ('+L('older','хуучин')+')':''}</option>`).join(''))}</div>
- <div><label for="m-cpu">${t('cpu')}</label>${sel('m-cpu','cpu',prods('cpu').map(x=>`<option value="${x.id}" ${o.cpu===x.id?'selected':''}>${esc(x.name)}</option>`).join(''))}</div>
  <div><label>${t('use')}</label><div class="seg">${[['esports','esports'],['aaa','aaa'],['mixed','mixed'],['work','work']].map(([v,k])=>`<button type="button" data-monb="use" data-v="${v}" class="${o.use===v?'on':''}" aria-pressed="${o.use===v}">${t(k)}</button>`).join('')}</div></div>
  <div><label>${t('monBudget')}</label><div class="seg">${['any','budget','mid','premium'].map(v=>`<button type="button" data-monb="bud" data-v="${v}" class="${o.bud===v?'on':''}" aria-pressed="${o.bud===v}">${t(v)}</button>`).join('')}</div></div>
- <p class="mute" style="font-size:14px">${L('Estimates use the FPS model (High settings, 32 GB dual-channel RAM) and share its low-confidence label.','FPS загварыг (High, 32 ГБ хоёр суваг) ашиглах тул итгэлцүүр нь бага.')}</p>
- </div><div class="res"><div class="panel"><h3>${t('canUse')}</h3><div class="scroll" style="margin-top:10px"><table><thead><tr><th>${t('res')}</th><th>CS2</th><th>Cyberpunk</th><th>${L('Refresh that fits','Тохирох давтамж')}</th></tr></thead><tbody>${resRows.map(r=>`<tr><td>${r.r===2160?'4K':r.r+'p'}</td><td class="num nw">~${Math.round(r.e)}</td><td class="num nw">~${Math.round(r.a)}</td><td class="num nw"><b>${o.use==='aaa'?r.ha:o.use==='esports'?r.he:r.ha+'–'+r.he} Hz</b></td></tr>`).join('')}</tbody></table></div>
- <p class="mute" style="font-size:14px;margin-top:10px">${L(`Output: ${g.s.out}. A high refresh rate helps only when the PC renders near it; below that, adaptive sync keeps motion smooth without tearing.`,`Гаралт: ${g.s.out}. Өндөр давтамж нь PC ойролцоо FPS гаргах үед л тустай; бусад үед adaptive sync жигд байлгана.`)}</p></div></div></div>
+ </div><div class="res"><div class="panel"><h3>${L('What this card can drive','Энэ картын даах дэлгэц')}</h3><div class="scroll" style="margin-top:10px"><table><thead><tr><th>${t('res')}</th><th>${L('For new games','Шинэ тоглоомд')}</th></tr></thead><tbody>${[1080,1440,2160].map(h=>{const f=fit(h);return `<tr><td>${h===2160?'4K':h+'p'}</td><td><span class="chip ${f===2?'ok':f===1?'warn':'bad'}">${esc(L(FIT[f][0],FIT[f][1]))}</span></td></tr>`}).join('')}</tbody></table></div>
+ <p class="mute" style="font-size:14px;margin-top:10px">${L('General guidance by graphics-card class, not a measured benchmark: results vary by game and settings. Light competitive games run much faster than new big games.','Видео картын ангиллаар өгсөн ерөнхий зөвлөмж, хэмжсэн бенчмарк биш: тоглоом, тохиргооноос хамаарна. Хөнгөн өрсөлдөөнт тоглоом шинэ том тоглоомоос хамаагүй хурдан ажиллана.')}</p></div></div></div>
  <h2 style="margin:40px 0 16px">${t('monPicks')}</h2><div class="pgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))">${ms.slice(0,4).map(({m})=>card(m,`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px">${why(m).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)).join('')}</div></section>`;
 }
 
@@ -2958,8 +3368,8 @@ function status(){const rows=[
  ['Catalog, specs and launch MSRPs','Каталог, үзүүлэлт, анхны үнэ',1,`${P.length} ${L('products; specs compiled from manufacturer data and awaiting supplier re-verification.','бараа; үйлдвэрлэгчийн мэдээлэл, нийлүүлэгчийн дахин шалгалт хүлээж буй.')}`],
  ['Search, filters, sort, compare','Хайлт, шүүлтүүр, эрэмбэ, харьцуулалт',1,''],
  ['PC builder & compatibility checks','PC угсрагч, таарамж шалгалт',1,L('Rules for socket, BIOS, memory, form factor, clearances, power, connectors and storage.','Сокет, BIOS, санах ой, хэлбэр, зай, тэжээл, холбогч, хадгалах.')],
- ['FPS calculator','FPS тооцоолуур',2,L('Working model; anchors need sourced benchmarks before estimates can be called benchmark-backed. 1% lows not estimated.','Загвар ажиллана; суурь утгыг бенчмаркаар баталгаажуулах шаардлагатай. 1% low тооцоолоогүй.')],
- ['Monitor advisor & bandwidth','Дэлгэц зөвлөх, зурвас',1,L('Bandwidth uses standard link rates; fps side inherits the FPS model confidence.','Зурвас стандарт утгаар; FPS хэсэг загварын итгэлцүүртэй.')],
+
+ ['Monitor advisor & bandwidth','Дэлгэц зөвлөх, зурвас',1,L('Bandwidth uses standard link rates; screen advice is general guidance by graphics-card class.','Зурвас стандарт утгаар; FPS хэсэг загварын итгэлцүүртэй.')],
  ['Saved builds, setups, cart','Хадгалсан угсралт, сетап, сагс',1,L('Stored in this browser only. Accounts and sync need a backend.','Зөвхөн энэ хөтөчид хадгалагдана. Бүртгэл, синк серверт хэрэгтэй.')],
  ['Mongolian / English','Монгол / Англи',1,''],
  ['Prices in ₮','₮ үнэ',0,L('Not connected on this site yet. Until a price is entered, the product shows “awaiting confirmation” and cannot be ordered.','Энэ сайтад хараахан холбогдоогүй. Үнэ оруулаагүй бараа “баталгаажуулалт хүлээж буй” гэж харагдах ба захиалах боломжгүй.')],
@@ -3031,14 +3441,14 @@ function staff(){
 }
 async function saveInv(id,data){if(!dbRef)throw new Error('no db');await dbRef.doc('inventory/'+id).set(Object.assign({},data,{updatedAt:Date.now()}))}
 function runCheck(){const fail=[];let pass=0;const ok=(c,m)=>{if(c)pass++;else fail.push(m)};
- const routes=['home','shop','picks','fps','builder','monitor','finder','compare','setups','cart','status'];
+ const routes=['home','shop','picks','builder','monitor','finder','compare','setups','cart','status'];
  const keep=location.hash;
- for(const r of routes){try{const h=({home,shop,picks,fps,builder,monitor,finder,compare,setups,cart,status})[r]();ok(typeof h==='string'&&h.length>200,'Page '+r+' rendered empty')}catch(e){fail.push('Page '+r+': '+e.message)}}
+ for(const r of routes){try{const h=({home,shop,picks,builder,monitor,finder,compare,setups,cart,status})[r]();ok(typeof h==='string'&&h.length>200,'Page '+r+' rendered empty')}catch(e){fail.push('Page '+r+': '+e.message)}}
  for(const p of P){try{ok(product(p.id).length>200,'Product '+p.sku+' empty');ok(pimg(p).length>50,'Image '+p.sku)}catch(e){fail.push('Product '+p.sku+': '+e.message)}}
  const skus=new Set(P.map(p=>p.sku));ok(skus.size===P.length,'Duplicate product numbers');
  PICKS.forEach(g=>g.items.forEach(i=>ok(!!byId[i[0]],'Recommendation points to missing '+i[0])));
  HOUSE.forEach(h=>{Object.values(h.parts).flat().forEach(x=>ok(!!byId[x],h.id+' missing part '+x));ok(!check(h.parts).some(c=>c.lvl==='bad'),h.en+' has a compatibility problem')});
- GAMES.forEach(g=>{const e=est({cpu:'r5-7600x',gpu:'rtx-4060',ram:16,ch:2,game:g.id,res:1080,q:'high',rt:0,up:'off',fg:'off'});ok(e&&e.base>0&&isFinite(e.base),'FPS model failed for '+g.name)});
+
  ok(dbState==='ok','Shared store not connected');
  Object.keys(INV).forEach(k=>ok(!!byId[k],'Inventory entry for unknown product '+k));
  checkRes={pass,fail};
@@ -3069,12 +3479,12 @@ const app=$('#app');let curRoute='';
 function render(keepScroll){const h=(location.hash.slice(1)||'home');let html;
  if(h.startsWith('p-'))html=product(h.slice(2));
  else if(h.startsWith('shop')){const c=h.slice(5);if(h!=='shop'&&!CATS.some(x=>x.id===c)){html=shop()}else{if(curRoute!==h){S.shop.cat=c;S.shop.x={};S.shop.brands=[];S.shop.q=''}html=shop()+css1}}
- else html=({home,picks,fps,builder,monitor,finder,compare,setups,cart,status,downloads,track:cart,delivery:home}[h]||home)();
+ else html=({home,picks,builder,monitor,finder,compare,setups,cart,status,downloads,track:cart,delivery:home}[h]||home)();
  document.body.classList.toggle('onp',h.startsWith('p-'));$$('.bnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(h.startsWith('p-')||h.startsWith('shop')?'shop':h)));
  app.innerHTML=html;chrome();
  $$('.nav>a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h.split('-')[0]||a.getAttribute('href')==='#'+h));const tb=$('#ddb');if(tb)tb.classList.toggle('on',['fps','builder','monitor','finder','compare'].includes(h));
  const toTop=!keepScroll&&curRoute!==h;if(toTop)window.scrollTo(0,0);
- curRoute=h;initAC(!keepScroll);initXV(!keepScroll);initLF();renderCatbar(h);
+ curRoute=h;initAC(!keepScroll);initXV(!keepScroll);initLF();renderCatbar(h);if(h==='builder')mount3D();
  /* old scroll animations restore the old scroll position when they are removed, so go to the top again afterwards */
  if(toTop){window.scrollTo(0,0);requestAnimationFrame(()=>{window.scrollTo(0,0);window.ScrollTrigger&&ScrollTrigger.update();if(h==='delivery'||h==='track')setTimeout(()=>$('#'+h)?.scrollIntoView(),60)})}
 }
@@ -3163,8 +3573,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case'bdel':if(S.builds.length>1){S.builds=S.builds.filter(x=>x.id!==bl.id);S.cur=S.builds[0].id;save();rerender()}break;
  case'dadd':bl.parts.storage=(bl.parts.storage||[]).concat('sn850x-1tb');save();rerender();break;
  case'drm':bl.parts.storage.splice(+b.dataset.i,1);save();rerender();break;
+ case'recu':S.rec=Object.assign({},S.rec,{use:b.dataset.v});save();rerender();break;
+ case'recb':S.rec=Object.assign({},S.rec,{bud:b.dataset.v});save();rerender();break;
+ case'recload':loadRec(S.rec.use,S.rec.bud);rerender();toast(L('Loaded into the builder','Угсрагчид ачааллаа'));setTimeout(()=>$('#holo')&&$('#holo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),60);break;
  case'badd':Object.values(bl.parts).flat().filter(Boolean).forEach(x=>addCart(x));toast(t('added'));break;
- case'bfps':if(bl.parts.cpu)S.fps.cpu=bl.parts.cpu;if(bl.parts.gpu)S.fps.gpu=bl.parts.gpu;if(bl.parts.ram){const r=byId[bl.parts.ram];S.fps.ram=r.s.gb;S.fps.ch=2}fixFps();save();break;
  case'snew':{const s={id:uid(),name:L('Setup ','Сетап ')+(S.setups.length+1),budget:null,items:[]};S.setups.push(s);S.curSet=s.id;save();rerender();break}
  case'sdup':{const s=curSetup();const n={id:uid(),name:s.name+' (2)',budget:s.budget,items:JSON.parse(JSON.stringify(s.items))};S.setups.push(n);S.curSet=n.id;save();rerender();break}
  case'sren':{const s=curSetup();ask(t('rename'),s.name,v=>{s.name=v;save();rerender()});break}
@@ -3183,7 +3595,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case'trk':$('#trkout').textContent=t('trackP');break;
  case'car':{const c=$('#car');if(c){const w=c.querySelector('.slide').offsetWidth+16;c.scrollBy({left:w*(+b.dataset.d),behavior:'smooth'})}break}
  case'preset':S.fd.use=b.dataset.use;save();location.hash='finder';break;
- case'toolsheet':modal(`<h3>${t('tools')}</h3>${[['downloads','nDl'],['fps','nFps'],['builder','nBuilder'],['monitor','nMonitor'],['finder','nFinder'],['compare','nCompare'],['picks','nPicks']].map(([h,k])=>`<a class="btn" style="justify-content:flex-start" href="#${h}" data-x="c">${t(k)}</a>`).join('')}<button class="btn" data-x="c">${t('cancel')}</button>`,(m,close)=>m.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close()}));break;
+ case'toolsheet':modal(`<h3>${t('tools')}</h3>${[['downloads','nDl'],['builder','nBuilder'],['monitor','nMonitor'],['finder','nFinder'],['compare','nCompare'],['picks','nPicks']].map(([h,k])=>`<a class="btn" style="justify-content:flex-start" href="#${h}" data-x="c">${t(k)}</a>`).join('')}<button class="btn" data-x="c">${t('cancel')}</button>`,(m,close)=>m.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close()}));break;
  case'ssel':staffSel=id;staffMsg='';rerender();break;
  case'sclear':if(staffSel){(async()=>{try{await dbRef.doc('inventory/'+staffSel).delete();staffMsg=t('saved')}catch(e){staffMsg=t('saveErr')}rerender()})()}break;
  case'runcheck':runCheck();rerender();break;
@@ -3201,7 +3613,6 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.brand){const x=el.dataset.brand;S.shop.brands=el.checked?[...S.shop.brands,x]:S.shop.brands.filter(v=>v!==x);rerender();return}
  if(el.dataset.x){S.shop.x[el.dataset.x]=el.value;rerender();return}
  if(el.id==='sort'){S.shop.sort=el.value;rerender();return}
- if(el.dataset.fsel){const k=el.dataset.fsel;S.fps[k]=['ram','ch','mon'].includes(k)?+el.value:el.value;fixFps();save();rerender();return}
  if(el.id==='b-sel'){S.cur=el.value;save();rerender();return}
  if(el.dataset.slot){cur().parts[el.dataset.slot]=el.value||null;save();rerender();return}
  if(el.dataset.drive!=null){cur().parts.storage[+el.dataset.drive]=el.value;save();rerender();return}
@@ -3222,12 +3633,10 @@ document.addEventListener('input',e=>{const el=e.target;
  if(el.id==='fq'){S.shop.q=el.value;clearTimeout(fqT);fqT=setTimeout(()=>{rerender();const f=$('#fq');if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}},220)}
 });
 let fqT;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fps],[data-monb],[data-fd]');if(!b||b.disabled)return;
- if(b.dataset.fps){const k=b.dataset.fps;S.fps[k]=['res','rt'].includes(k)?+b.dataset.v:b.dataset.v;fixFps()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-monb],[data-fd]');if(!b||b.disabled)return;
  if(b.dataset.monb)S.mon[b.dataset.monb]=b.dataset.v;
  if(b.dataset.fd)S.fd[b.dataset.fd]=b.dataset.v;
  save();rerender()});
-function fixFps(){const o=S.fps,g=gpuOf(o.gpu),game=GAMES.find(x=>x.id===o.game);if(!g||!game)return;if(!game.rt||!RT_ARCH[g.s.arch])o.rt=0;if(!upTech(g,game))o.up='off';if(!fgSupport(g,game).includes(o.fg))o.fg='off'}
 
 /* header search with suggestions */
 const q=$('#q'),sg=$('#sugg');let act=-1;
